@@ -2794,3 +2794,85 @@ html, body, #root, .page {
   white-space: nowrap !important;
   font-size: 13px !important;
 }
+
+
+/* ==========================================================================
+   THE ITALIAN HUB — Fresh & Pure Customer Light Theme Overrides
+   ========================================================================== */
+body:not(:has(.staff-shell)):not(:has(.staff-login)) {
+  background: #FAF9F6 !important;
+  color: #1F2937 !important;
+}
+
+.hero {
+  background: linear-gradient(165deg, #ECFDF5 0%, #FAF9F6 62%, #FEF3C7 100%) !important;
+  border-bottom: 1px solid rgba(22, 163, 74, 0.2) !important;
+}
+
+.hero-orb-a {
+  background: radial-gradient(circle, rgba(22, 163, 74, 0.22), rgba(22, 163, 74, 0)) !important;
+}
+
+.hero-orb-b {
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.20), rgba(245, 158, 11, 0)) !important;
+}
+
+.hero-chip {
+  background: rgba(22, 163, 74, 0.14) !important;
+  border-color: #16A34A !important;
+  color: #15803D !important;
+  font-weight: 800 !important;
+}
+
+.hero-title {
+  background: linear-gradient(135deg, #14532D 0%, #16A34A 55%, #15803D 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.hero-sub, .hero-rating, .hero-delivery {
+  color: #1F2937 !important;
+}
+
+.hero-call-btn, .hero-call-fab {
+  background: linear-gradient(135deg, #16A34A, #15803D) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28) !important;
+}
+
+.sticky-controls, .search-bar-wrap {
+  background: rgba(250, 249, 246, 0.94) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(22, 163, 74, 0.15) !important;
+}
+
+.search-box, .pill, .item-card, .craving-card, .modal-sheet, .confirm-summary, .token-card {
+  background: #FFFFFF !important;
+  color: #1F2937 !important;
+  border-color: rgba(22, 163, 74, 0.22) !important;
+}
+
+.pill.active {
+  background: linear-gradient(135deg, #16A34A, #15803D) !important;
+  color: #FFFFFF !important;
+  border-color: #15803D !important;
+}
+
+.btn-gold, .add-btn, .cart-bar {
+  background: linear-gradient(135deg, #16A34A, #15803D) !important;
+  color: #FFFFFF !important;
+  border-color: #15803D !important;
+}
+
+.badge-hot, .craving-tag {
+  background: #FEF3C7 !important;
+  color: #D97706 !important;
+  border-color: #F59E0B !important;
+}
+
+/* Keep Staff / Kitchen Dashboard Deep Slate Dark Mode */
+.staff-shell .modal-sheet, .staff-shell .order-card, .staff-login .login-card {
+  background: #1E293B !important;
+  color: #F8FAFC !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
