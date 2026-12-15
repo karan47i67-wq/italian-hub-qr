@@ -2981,3 +2981,44 @@ body:has(.staff-page), body:has(.staff-login), .staff-page, .staff-login {
   color: #F8FAFC !important;
   border: 1.5px solid #475569 !important;
 }
+
+/* STAFF PANEL — CRISP WHITE TEXT & CLEAN DARK INPUTS FIX */
+.staff-page .panel-title,
+.staff-page .mg-name,
+.staff-page [class*="name"],
+.staff-page [class*="title"],
+.staff-page label,
+.staff-page .field-label {
+  color: #F8FAFC !important;
+  font-weight: 800 !important;
+}
+
+.staff-page .mg-cat,
+.staff-page .panel-sub {
+  color: #94A3B8 !important;
+}
+
+.staff-page .mg-price {
+  background: #0F172A !important;
+  border: 1.5px solid #475569 !important;
+  border-radius: 10px !important;
+  padding: 2px 8px !important;
+}
+
+.staff-page .mg-price-input {
+  background: transparent !important;
+  border: none !important;
+  color: #FBBF24 !important;
+  font-weight: 900 !important;
+}
+
+.staff-page .search-box {
+  background: #0F172A !important;
+  border: 1.5px solid #475569 !important;
+}
+
+.staff-page .search-input {
+  background: transparent !important;
+  border: none !important;
+  color: #F8FAFC !important;
+}
