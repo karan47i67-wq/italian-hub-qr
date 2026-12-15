@@ -59,6 +59,8 @@ export default function CheckoutModal({ open, onClose, cart, total, count, onSub
     }
   });
   const [orderType, setOrderType] = useState('EAT_HERE');
+  const [cookNotes, setCookNotes] = useState([]);
+  const toggleCookNote = (n) => setCookNotes((prev) => prev.includes(n) ? prev.filter((x) => x !== n) : [...prev, n]);
   const [address, setAddress] = useState(() => { try { return localStorage.getItem(ADDRESS_KEY) || ''; } catch { return ''; } });
   const [gpsUrl, setGpsUrl] = useState(() => {
     try {
@@ -170,7 +172,7 @@ export default function CheckoutModal({ open, onClose, cart, total, count, onSub
     setSubmitting(mode);
     try {
       const ok = await onSubmit({
-        customer_name: (orderType === 'DELIVERY' ? '[DELIVERY: ' + address.trim() + '] ' : (tableNo ? '[Table #' + tableNo + '] ' : '')) + trimmed + ' (' + cleanPhone + ')',
+        customer_name: (orderType === 'DELIVERY' ? '[DELIVERY: ' + address.trim() + '] ' : (tableNo ? '[Table #' + tableNo + '] ' : '')) + trimmed + ' (' + cleanPhone + ')' + (cookNotes.length ? ' [NOTE: ' + cookNotes.join(', ') + ']' : ''),
         order_type: orderType,
         payment_mode: mode,
       });
@@ -284,6 +286,35 @@ export default function CheckoutModal({ open, onClose, cart, total, count, onSub
               )}
             </div>
           )}
+          <div className="field">
+            <span className="field-label">Cooking Preferences (Optional)</span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              {['🌶️ Less Spicy', '🧈 Extra Butter', '🧀 Extra Cheese'].map((note) => {
+                const active = cookNotes.includes(note);
+                return (
+                  <button
+                    key={note}
+                    type="button"
+                    onClick={() => toggleCookNote(note)}
+                    disabled={!!submitting}
+                    style={{
+                      padding: '6px 10px',
+                      borderRadius: '999px',
+                      border: active ? '1.5px solid #16A34A' : '1px solid rgba(31,41,55,0.18)',
+                      background: active ? 'rgba(22,163,74,0.14)' : 'transparent',
+                      color: active ? '#15803D' : 'inherit',
+                      fontSize: '12px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {active ? '✓ ' : '+ '}{note}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           <div className="order-summary">
             <div className="summary-head">
               <span>

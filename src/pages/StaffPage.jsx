@@ -263,6 +263,9 @@ function OrderCard({ order, isNew, onReady, onComplete, onReject, onVerifyPaymen
   const cardGpsUrl = dParts[1] ? dParts[1].trim() : '';
   const cleanCustName = tableMatch ? rawCustName.slice(tableMatch[0].length) : delivMatch ? rawCustName.slice(delivMatch[0].length) : rawCustName;
   const phoneMatch = cleanCustName.match(/(\d{10})/);
+  const noteMatch = cleanCustName.match(/\[NOTE:\s*([^\]]+)\]/i);
+  const cookNoteText = noteMatch ? noteMatch[1] : '';
+  const displayCustName = cleanCustName.replace(/\s*\[NOTE:[^\]]+\]/i, '').trim();
 
   const printSlip = () => {
     const win = window.open('', '_blank', 'width=320,height=520');
@@ -347,7 +350,7 @@ function OrderCard({ order, isNew, onReady, onComplete, onReject, onVerifyPaymen
         </div>
       )}
 
-      <div className="oc-name">{cleanCustName}</div>
+      <div className="oc-name">{displayCustName}</div>{cookNoteText && <div style={{ margin: "6px 0", padding: "6px 9px", borderRadius: "8px", background: "rgba(251,191,36,0.16)", border: "1px solid #FBBF24", color: "#FBBF24", fontSize: "12px", fontWeight: 800 }}>👨‍🍳 KITCHEN NOTE: {cookNoteText}</div>}
 
       <ul className="oc-items">
         {(order.items || []).map((c) => (

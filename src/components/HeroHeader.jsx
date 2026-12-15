@@ -14,7 +14,7 @@ export default function HeroHeader({ shopOpen }) {
 
       <div className="hero-content">
         <div className="hero-toprow">
-          <span className="hero-chip">BREAKFAST | LUNCH | DINNER</span>
+          <span className="hero-chip">🌿 100% PURE VEG</span>
           <a className="hero-call-fab" href={`tel:${RESTAURANT.phoneTel}`} aria-label={`Call ${RESTAURANT.phoneDisplay}`}>
             <Phone size={19} strokeWidth={2.4} />
           </a>
@@ -25,7 +25,7 @@ export default function HeroHeader({ shopOpen }) {
         </div>
 
         <h1 className="hero-title">{RESTAURANT.name}</h1>
-        <p className="hero-subtitle">VEG &amp; NON-VEG</p>
+        <p className="hero-subtitle" style={{ color: "#15803D", fontWeight: 800 }}>🌿 100% PURE VEG · EXCELLENCE IN EVERY BITE</p>
         <p className="hero-sub">
           <span className="hero-pin" aria-hidden="true">📍</span>
           {RESTAURANT.addressLine}
@@ -53,7 +53,7 @@ export default function HeroHeader({ shopOpen }) {
         </div>
 
         <p className="hero-delivery">
-          <span aria-hidden="true">🛵</span> HOME DELIVERY AVAILABLE
+          <span aria-hidden="true">🛵</span> FREE DELIVERY IN RURKA KALAN (MIN ₹150) · OUTSIDE MIN ₹250
         </p>
 
         <a className="hero-call-btn" href={`tel:${RESTAURANT.phoneTel}`}>
