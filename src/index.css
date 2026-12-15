@@ -2876,3 +2876,28 @@ body:not(:has(.staff-shell)):not(:has(.staff-login)) {
   color: #F8FAFC !important;
   border-color: rgba(148, 163, 184, 0.25) !important;
 }
+
+/* THE ITALIAN HUB — Fresh & Pure White Cards + Green/Saffron Theme */
+body:not(:has(.staff-shell)):not(:has(.staff-login)) { background: #FAF9F6 !important; color: #1F2937 !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .hero { background: linear-gradient(160deg, #DCFCE7 0%, #FAF9F6 55%, #FEF3C7 100%) !important; border-bottom: 1.5px solid rgba(22,163,74,0.22) !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .hero-chip { background: #DCFCE7 !important; border: 1.5px solid #16A34A !important; color: #15803D !important; font-weight: 800 !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .hero-title { background: none !important; -webkit-text-fill-color: #14532D !important; color: #14532D !important; font-weight: 900 !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .hero-sub, body:not(:has(.staff-shell)):not(:has(.staff-login)) .hero-rating, body:not(:has(.staff-shell)):not(:has(.staff-login)) .hero-rating em { color: #374151 !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .hero-call-btn, body:not(:has(.staff-shell)):not(:has(.staff-login)) .hero-call-fab { background: linear-gradient(135deg, #16A34A, #15803D) !important; color: #FFFFFF !important; border: none !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .sticky-controls, body:not(:has(.staff-shell)):not(:has(.staff-login)) .controls { background: rgba(250,249,246,0.96) !important; border-bottom: 1px solid rgba(22,163,74,0.16) !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .search-box { background: #FFFFFF !important; border: 1.5px solid rgba(22,163,74,0.28) !important; color: #111827 !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .search-input { color: #111827 !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .pill { background: #FFFFFF !important; color: #1F2937 !important; border: 1.5px solid rgba(31,41,55,0.12) !important; font-weight: 700 !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .pill.active { background: linear-gradient(135deg, #16A34A, #15803D) !important; color: #FFFFFF !important; border-color: #15803D !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .cravings-title, body:not(:has(.staff-shell)):not(:has(.staff-login)) .cat-title { color: #14532D !important; font-weight: 900 !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .cat-count { background: #DCFCE7 !important; color: #15803D !important; font-weight: 800 !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .crave-card, body:not(:has(.staff-shell)):not(:has(.staff-login)) .dish-card, body:not(:has(.staff-shell)):not(:has(.staff-login)) .item-card { background: #FFFFFF !important; color: #111827 !important; border: 1.5px solid rgba(22,163,74,0.18) !important; box-shadow: 0 6px 18px rgba(15,23,42,0.06) !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .crave-name, body:not(:has(.staff-shell)):not(:has(.staff-login)) .dish-name, body:not(:has(.staff-shell)):not(:has(.staff-login)) .item-name { color: #111827 !important; font-weight: 800 !important; font-size: 15px !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .dish-desc, body:not(:has(.staff-shell)):not(:has(.staff-login)) .item-desc { color: #4B5563 !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .crave-price, body:not(:has(.staff-shell)):not(:has(.staff-login)) .dish-price, body:not(:has(.staff-shell)):not(:has(.staff-login)) .item-price { color: #15803D !important; font-weight: 900 !important; font-size: 16px !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .tag-best, body:not(:has(.staff-shell)):not(:has(.staff-login)) .badge-hot { background: #FEF3C7 !important; color: #B45309 !important; border: 1px solid #F59E0B !important; font-weight: 800 !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .tag-note { background: #ECFDF5 !important; color: #15803D !important; border: 1px solid rgba(22,163,74,0.3) !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .crave-add, body:not(:has(.staff-shell)):not(:has(.staff-login)) .add-btn, body:not(:has(.staff-shell)):not(:has(.staff-login)) .crave-stepper, body:not(:has(.staff-shell)):not(:has(.staff-login)) .stepper, body:not(:has(.staff-shell)):not(:has(.staff-login)) .btn-gold, body:not(:has(.staff-shell)):not(:has(.staff-login)) .cart-bar { background: linear-gradient(135deg, #16A34A, #15803D) !important; color: #FFFFFF !important; border: none !important; font-weight: 800 !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .modal-sheet, body:not(:has(.staff-shell)):not(:has(.staff-login)) .confirm-summary, body:not(:has(.staff-shell)):not(:has(.staff-login)) .token-card { background: #FFFFFF !important; color: #111827 !important; border: 1.5px solid rgba(22,163,74,0.25) !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .text-input { background: #F9FAFB !important; color: #111827 !important; border: 1.5px solid #D1D5DB !important; }
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .token-number { background: none !important; -webkit-text-fill-color: #15803D !important; color: #15803D !important; }
