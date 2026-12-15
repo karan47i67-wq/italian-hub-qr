@@ -2948,3 +2948,5 @@ body:not(:has(.staff-shell)):not(:has(.staff-login)) [class*="price"] {
 body:not(:has(.staff-shell)):not(:has(.staff-login)) .veg-switch {
   display: none !important;
 }
+
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .menu-list article, body:not(:has(.staff-shell)):not(:has(.staff-login)) .menu-list li, body:not(:has(.staff-shell)):not(:has(.staff-login)) .menu-list > section > div > div { background: #FFFFFF !important; color: #111827 !important; }
