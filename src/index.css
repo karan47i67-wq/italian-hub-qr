@@ -2951,23 +2951,33 @@ body:not(:has(.staff-shell)):not(:has(.staff-login)) .veg-switch {
 
 body:not(:has(.staff-shell)):not(:has(.staff-login)) .menu-list article, body:not(:has(.staff-shell)):not(:has(.staff-login)) .menu-list li, body:not(:has(.staff-shell)):not(:has(.staff-login)) .menu-list > section > div > div { background: #FFFFFF !important; color: #111827 !important; }
 
+
 /* STAFF / KITCHEN PANEL — DEEP SLATE DARK MODE (#0F172A / #1E293B) */
-body:has(.staff-shell), body:has(.staff-login), .staff-shell, .staff-login {
+body:has(.staff-page), body:has(.staff-login), .staff-page, .staff-login {
   background: #0F172A !important;
   color: #F8FAFC !important;
+  min-height: 100vh !important;
 }
-.staff-login .login-card, .staff-login > div, .staff-shell .panel, .staff-shell .order-card {
+.staff-page header, .staff-page .staff-header, .staff-page .panel, .staff-page .order-card, .staff-login .login-card, .staff-login > div {
   background: #1E293B !important;
   color: #F8FAFC !important;
   border: 1.5px solid rgba(148, 163, 184, 0.25) !important;
 }
-.staff-login input, .staff-shell .text-input, .staff-shell .mg-price-input {
-  background: #0F172A !important;
+.staff-page h1, .staff-page h2, .staff-page h3, .staff-page p, .staff-page span, .staff-page div, .staff-page strong, .staff-login h1, .staff-login h2, .staff-login p {
   color: #F8FAFC !important;
-  border: 1.5px solid #475569 !important;
 }
-.staff-login button[type="submit"], .staff-shell .btn-gold {
+.staff-page .btn-ghost, .staff-page .tab-btn {
+  background: #334155 !important;
+  color: #F8FAFC !important;
+  border: 1px solid #475569 !important;
+}
+.staff-page .tab-btn.active, .staff-page .btn-gold, .staff-page .btn-ready, .staff-login button[type="submit"] {
   background: #22C55E !important;
   color: #052E16 !important;
   font-weight: 800 !important;
+}
+.staff-page input, .staff-page select, .staff-page textarea, .staff-login input {
+  background: #0F172A !important;
+  color: #F8FAFC !important;
+  border: 1.5px solid #475569 !important;
 }
