@@ -35,7 +35,7 @@ export default class ErrorBoundary extends React.Component {
               🍕
             </div>
             <h1>{RESTAURANT.name}</h1>
-            <p className="crash-msg">Network slow — please call {RESTAURANT.phoneDisplay} or order at counter.</p>
+            <p className="crash-msg">{this.state.error ? String(this.state.error.message || this.state.error) : "Network slow — please call " + RESTAURANT.phoneDisplay}</p>
             <a className="btn btn-gold" href={`tel:${RESTAURANT.phoneTel}`}>
               📞 Call {RESTAURANT.phoneDisplay}
             </a>
