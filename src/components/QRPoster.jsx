@@ -41,9 +41,9 @@ async function buildStandee(url, tableNo = '') {
 
   // golden background
   const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#F7B733');
-  bg.addColorStop(0.55, '#F59E0B');
-  bg.addColorStop(1, '#E23744');
+  bg.addColorStop(0, '#16A34A');
+  bg.addColorStop(0.55, '#15803D');
+  bg.addColorStop(1, '#F59E0B');
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
@@ -86,7 +86,7 @@ async function buildStandee(url, tableNo = '') {
   ctx.textAlign = 'center';
 
   // brand
-  ctx.fillStyle = '#E23744';
+  ctx.fillStyle = '#15803D';
   ctx.font = '800 62px "Segoe UI", system-ui, sans-serif';
   ctx.fillText(RESTAURANT.name, W / 2, cardY + 150);
 
@@ -96,7 +96,7 @@ async function buildStandee(url, tableNo = '') {
 
   ctx.fillStyle = '#6B6B6B';
   ctx.font = '500 30px "Segoe UI", system-ui, sans-serif';
-  ctx.fillText('Veg & Non-Veg • Rurka Kalan, Near Sandhu Palace', W / 2, cardY + 266);
+  ctx.fillText('🌿 100% Pure Veg • Rurka Kalan, Near YFC', W / 2, cardY + 266);
 
   if (tableNo) {
     ctx.save();
@@ -127,7 +127,7 @@ async function buildStandee(url, tableNo = '') {
   ctx.drawImage(qrImg, qrX, qrY, qrSize, qrSize);
 
   // CTA
-  ctx.fillStyle = '#E23744';
+  ctx.fillStyle = '#15803D';
   ctx.font = '800 52px "Segoe UI", system-ui, sans-serif';
   ctx.fillText('POINT. SCAN. ORDER.', W / 2, qrY + qrSize + 82);
 
@@ -148,7 +148,7 @@ async function buildStandee(url, tableNo = '') {
   ctx.fillRect(0, H - 78, W, 78);
   ctx.fillStyle = '#FFFFFF';
   ctx.font = '600 28px "Segoe UI", system-ui, sans-serif';
-  ctx.fillText('GOLDEN FOOD • Rurka Kalan, Jalandhar', W / 2, H - 30);
+  ctx.fillText('THE ITALIAN HUB • Rurka Kalan, Distt. Jalandhar', W / 2, H - 30);
 
   return canvas.toDataURL('image/png');
 }
@@ -198,7 +198,7 @@ export default function QRPoster() {
     if (!preview) return;
     const a = document.createElement('a');
     a.href = preview;
-    a.download = selectedTable ? `golden-food-table-${selectedTable}-qr.png` : 'golden-food-counter-qr.png';
+    a.download = selectedTable ? `italian-hub-table-${selectedTable}-qr.png` : 'italian-hub-counter-qr.png';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -212,7 +212,7 @@ export default function QRPoster() {
       return;
     }
     w.document.write(
-      `<!doctype html><html><head><title>GOLDEN FOOD ${selectedTable ? 'Table #' + selectedTable : 'Counter'} QR</title>` +
+      `<!doctype html><html><head><title>THE ITALIAN HUB ${selectedTable ? 'Table #' + selectedTable : 'Counter'} QR</title>` +
         `<style>@page{size:A4 portrait;margin:0}html,body{margin:0;padding:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#fff}img{width:170mm;max-width:92%;height:auto;display:block}</style>` +
         `</head><body><img src="${preview}" onload="setTimeout(()=>window.print(),150)" /></body></html>`
     );
@@ -255,7 +255,7 @@ export default function QRPoster() {
       )}
         <h3 className="panel-title">🖨️ Print QR Poster</h3>
         <p className="panel-sub">
-          Your Golden Food QR standee — download or print it and place it on every table.
+          Your The Italian Hub QR standee — download or print it and place it on every table.
         </p>
 
         <label className="field">
@@ -286,7 +286,7 @@ export default function QRPoster() {
 
       <section className="panel qr-preview-panel">
         {preview ? (
-          <img className="qr-preview" src={preview} alt="Golden Food QR standee preview" />
+          <img className="qr-preview" src={preview} alt="The Italian Hub QR standee preview" />
         ) : (
           <div className="qr-loading">
             <span className="spinner dark" aria-hidden="true" />
