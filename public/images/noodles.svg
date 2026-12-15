@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <defs>
+    <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D9D0C2"/>
+    </linearGradient>
+    <linearGradient id="noodle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFDF8F"/>
+      <stop offset="1" stop-color="#E0A03A"/>
+    </linearGradient>
+    <filter id="ds" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#6b4a12" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <g filter="url(#ds)">
+    <ellipse cx="58" cy="58" rx="42" ry="17" fill="url(#noodle)"/>
+    <g stroke="#E8B24A" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.9">
+      <path d="M24 58 q10 -8 20 0 q10 8 20 0 q10 -8 22 0"/>
+      <path d="M22 62 q10 -8 20 0 q10 8 20 0 q10 -8 22 0"/>
+      <path d="M26 54 q10 -8 20 0 q10 8 20 0 q10 -8 20 0"/>
+    </g>
+    <circle cx="40" cy="50" r="3.4" fill="#4FAE3E"/>
+    <circle cx="70" cy="49" r="3" fill="#E23744"/>
+    <rect x="52" y="46" width="9" height="6" rx="2" fill="#F5A61E"/>
+    <path d="M14 60 Q14 104 60 104 Q106 104 106 60 Z" fill="url(#bowl)"/>
+    <path d="M14 60 Q14 104 60 104 Q106 104 106 60" stroke="#C9BFAD" stroke-width="2.4"/>
+    <path d="M24 74 Q40 84 60 84" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+    <g stroke="#C8935A" stroke-width="5" stroke-linecap="round">
+      <line x1="80" y1="8" x2="96" y2="56"/>
+      <line x1="90" y1="8" x2="103" y2="52"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <defs>
+    <linearGradient id="crust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2C074"/>
+      <stop offset="1" stop-color="#D08A34"/>
+    </linearGradient>
+    <linearGradient id="slice" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFDD8C"/>
+      <stop offset="1" stop-color="#EFA82A"/>
+    </linearGradient>
+    <linearGradient id="cheese" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF0B0"/>
+      <stop offset="1" stop-color="#F7C13C"/>
+    </linearGradient>
+    <radialGradient id="pep" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#E0563B"/>
+      <stop offset="1" stop-color="#A81F14"/>
+    </radialGradient>
+    <filter id="ds" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#7a4a08" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+  <g filter="url(#ds)">
+    <path d="M14 34 Q60 12 106 34 Q106 50 98 50 Q60 34 22 50 Q14 50 14 34 Z" fill="url(#crust)"/>
+    <path d="M22 44 L98 44 L60 108 Z" fill="url(#slice)"/>
+    <path d="M27 48 L93 48 L60 104 Z" fill="url(#cheese)"/>
+    <circle cx="46" cy="60" r="7.5" fill="url(#pep)"/>
+    <circle cx="74" cy="60" r="7.5" fill="url(#pep)"/>
+    <circle cx="60" cy="80" r="7.5" fill="url(#pep)"/>
+    <circle cx="45" cy="58" r="2" fill="#F0A69A" opacity="0.7"/>
+    <circle cx="73" cy="58" r="2" fill="#F0A69A" opacity="0.7"/>
+    <circle cx="59" cy="78" r="2" fill="#F0A69A" opacity="0.7"/>
+    <path d="M38 46 Q40 66 37 74 Q43 68 45 46 Z" fill="#FFEBA0"/>
+    <path d="M66 46 Q68 62 66 70 Q72 64 74 46 Z" fill="#FFEBA0"/>
+    <path d="M54 46 Q55 58 53 64 Q58 58 60 46 Z" fill="#FFF3BE"/>
+  </g>
+</svg>

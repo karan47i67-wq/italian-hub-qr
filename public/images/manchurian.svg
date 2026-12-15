@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <defs>
+    <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D9D0C2"/>
+    </linearGradient>
+    <linearGradient id="gravy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8A3B18"/>
+      <stop offset="1" stop-color="#4E1B08"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="0.35" cy="0.3" r="0.85">
+      <stop offset="0" stop-color="#B96A2E"/>
+      <stop offset="1" stop-color="#5E2708"/>
+    </radialGradient>
+    <filter id="ds" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#3a1206" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <g filter="url(#ds)">
+    <ellipse cx="60" cy="64" rx="42" ry="15" fill="url(#gravy)"/>
+    <circle cx="42" cy="54" r="12" fill="url(#ball)"/>
+    <circle cx="64" cy="50" r="13" fill="url(#ball)"/>
+    <circle cx="82" cy="58" r="11" fill="url(#ball)"/>
+    <circle cx="54" cy="66" r="11" fill="url(#ball)"/>
+    <circle cx="74" cy="70" r="9" fill="url(#ball)"/>
+    <ellipse cx="38" cy="49" rx="4" ry="2.6" fill="#E8B488" opacity="0.7"/>
+    <ellipse cx="60" cy="44" rx="4.4" ry="2.8" fill="#E8B488" opacity="0.7"/>
+    <ellipse cx="79" cy="53" rx="3.6" ry="2.3" fill="#E8B488" opacity="0.7"/>
+    <ellipse cx="50" cy="61" rx="3.6" ry="2.3" fill="#E8B488" opacity="0.66"/>
+    <circle cx="68" cy="60" r="2" fill="#3E8E3C"/>
+    <circle cx="48" cy="70" r="2" fill="#3E8E3C"/>
+    <rect x="60" y="68" width="7" height="3" rx="1.5" fill="#7FCE63" transform="rotate(20 63 69)"/>
+    <path d="M14 62 Q14 104 60 104 Q106 104 106 62 Z" fill="url(#bowl)"/>
+    <path d="M14 62 Q14 104 60 104 Q106 104 106 62" stroke="#C9BFAD" stroke-width="2.4"/>
+    <path d="M24 76 Q40 86 60 86" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+  </g>
+</svg>

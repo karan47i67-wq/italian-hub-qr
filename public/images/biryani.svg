@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <defs>
+    <linearGradient id="handi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9C88A"/>
+      <stop offset="1" stop-color="#B07C36"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F4E0B4"/>
+      <stop offset="1" stop-color="#C89550"/>
+    </linearGradient>
+    <linearGradient id="rice" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFF3D6"/>
+      <stop offset="1" stop-color="#EFCB86"/>
+    </linearGradient>
+    <filter id="ds" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#6a4a10" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <g filter="url(#ds)">
+    <path d="M46 22 q6 -9 0 -18" stroke="#EADFC6" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+    <path d="M66 20 q6 -9 0 -18" stroke="#EADFC6" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+    <path d="M18 58 h84 l-7 32 q-2 8 -10 8 H35 q-8 0 -10 -8 Z" fill="url(#handi)"/>
+    <ellipse cx="60" cy="58" rx="46" ry="14" fill="url(#rim)"/>
+    <ellipse cx="60" cy="58" rx="41" ry="11.5" fill="url(#rice)"/>
+    <path d="M28 58 q10 -6 20 -1" stroke="#D98A2A" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M58 54 q10 -3 18 1" stroke="#E65A2A" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M36 62 q10 3 20 0" stroke="#C43E14" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M62 62 q9 3 16 -1" stroke="#D98A2A" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="44" y="55" width="9" height="4.5" rx="2" fill="#FF9A3D"/>
+    <rect x="70" y="57" width="8" height="4" rx="2" fill="#FF7A2A"/>
+    <circle cx="54" cy="59" r="2" fill="#3E8E3C"/>
+    <circle cx="76" cy="60" r="1.8" fill="#3E8E3C"/>
+    <ellipse cx="46" cy="55" rx="10" ry="3.2" fill="#FFFFFF" opacity="0.5"/>
+    <ellipse cx="60" cy="92" rx="24" ry="5" fill="#A0702A" opacity="0.6"/>
+  </g>
+</svg>

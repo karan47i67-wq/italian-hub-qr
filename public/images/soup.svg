@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <defs>
+    <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D9D0C2"/>
+    </linearGradient>
+    <radialGradient id="soup" cx="0.4" cy="0.35" r="0.85">
+      <stop offset="0" stop-color="#FF9A4D"/>
+      <stop offset="1" stop-color="#D63A18"/>
+    </radialGradient>
+    <filter id="ds" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#7a2a08" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+  <g filter="url(#ds)">
+    <g stroke="#E2D3BC" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.85">
+      <path d="M46 36 q7 -9 0 -18"/>
+      <path d="M60 32 q7 -9 0 -18"/>
+      <path d="M74 36 q7 -9 0 -18"/>
+    </g>
+    <path d="M16 62 Q16 106 60 106 Q104 106 104 62 Z" fill="url(#bowl)"/>
+    <ellipse cx="60" cy="62" rx="44" ry="12" fill="#EFE3CA"/>
+    <ellipse cx="60" cy="62" rx="38" ry="9.5" fill="url(#soup)"/>
+    <rect x="42" y="57" width="10" height="5" rx="2" fill="#F5C24A"/>
+    <rect x="60" y="62" width="9" height="5" rx="2" fill="#E8A22A"/>
+    <rect x="52" y="66" width="8" height="4" rx="2" fill="#F0B93A"/>
+    <circle cx="50" cy="64" r="2" fill="#3E8E3C"/>
+    <circle cx="70" cy="60" r="1.8" fill="#3E8E3C"/>
+    <ellipse cx="48" cy="58" rx="10" ry="3.4" fill="#FFD9A8" opacity="0.5"/>
+    <rect x="95" y="14" width="4.5" height="34" rx="2" fill="#CFD3DA" transform="rotate(22 97 31)"/>
+    <ellipse cx="86" cy="50" rx="10" ry="6.5" fill="#DDE1E8"/>
+    <ellipse cx="86" cy="50" rx="6.5" ry="4" fill="url(#soup)"/>
+    <path d="M16 62 Q16 106 60 106 Q104 106 104 62" stroke="#C9BFAD" stroke-width="2.4"/>
+  </g>
+</svg>

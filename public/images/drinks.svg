@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <defs>
+    <linearGradient id="shake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8A5A32"/>
+      <stop offset="0.5" stop-color="#5E3A1E"/>
+      <stop offset="1" stop-color="#3A2210"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B7F5CB"/>
+      <stop offset="1" stop-color="#3FA96A"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EADFC8"/>
+    </linearGradient>
+    <filter id="ds" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#3a2410" flood-opacity="0.26"/>
+    </filter>
+  </defs>
+  <g filter="url(#ds)">
+    <!-- milkshake glass -->
+    <path d="M22 44 h40 l-5 52 q-1 8 -9 8 h-12 q-8 0 -9 -8 Z" fill="url(#shake)"/>
+    <path d="M22 44 h40 l-5 52 q-1 8 -9 8 h-12 q-8 0 -9 -8 Z" fill="url(#glass)"/>
+    <ellipse cx="42" cy="44" rx="20" ry="6.5" fill="#F3E7D0"/>
+    <ellipse cx="42" cy="42" rx="15" ry="5" fill="url(#cream)"/>
+    <ellipse cx="42" cy="38" rx="9" ry="6.5" fill="url(#cream)"/>
+    <ellipse cx="42" cy="34" rx="6" ry="4" fill="#FFFDF6"/>
+    <path d="M34 24 q-4 -8 2 -12" stroke="#8A5A32" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="42" cy="22" r="2.6" fill="#E23744"/>
+    <rect x="37" y="14" width="4" height="20" rx="2" fill="#D97706" transform="rotate(-12 39 24)"/>
+    <!-- mojito glass -->
+    <path d="M70 56 h34 l-4 40 q-1 7 -8 7 h-10 q-7 0 -8 -7 Z" fill="url(#mint)"/>
+    <path d="M70 56 h34 l-4 40 q-1 7 -8 7 h-10 q-7 0 -8 -7 Z" fill="url(#glass)"/>
+    <ellipse cx="87" cy="56" rx="17" ry="6" fill="#E4F7EA"/>
+    <ellipse cx="87" cy="56" rx="12" ry="4" fill="#B7F5CB"/>
+    <circle cx="82" cy="66" r="3" fill="#CDEBC0"/>
+    <circle cx="92" cy="72" r="2.6" fill="#CDEBC0"/>
+    <circle cx="88" cy="62" r="2.2" fill="#CDEBC0"/>
+    <rect x="84" y="20" width="4" height="40" rx="2" fill="#E23744" transform="rotate(8 86 40)"/>
+    <path d="M96 54 q6 -2 8 -8" stroke="#3FA96A" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+</svg>

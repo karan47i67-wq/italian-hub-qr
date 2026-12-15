@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <defs>
+    <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#D9D0C2"/>
+    </linearGradient>
+    <linearGradient id="sauce" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFEBB8"/>
+      <stop offset="1" stop-color="#EFC98A"/>
+    </linearGradient>
+    <linearGradient id="penne" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE39C"/>
+      <stop offset="1" stop-color="#E8A93C"/>
+    </linearGradient>
+    <filter id="ds" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#6b4a12" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <g filter="url(#ds)">
+    <ellipse cx="60" cy="64" rx="40" ry="14" fill="url(#sauce)"/>
+    <g fill="url(#penne)">
+      <rect x="30" y="52" width="16" height="9" rx="4" transform="rotate(-18 38 56)"/>
+      <rect x="48" y="48" width="16" height="9" rx="4" transform="rotate(12 56 52)"/>
+      <rect x="66" y="52" width="16" height="9" rx="4" transform="rotate(-8 74 56)"/>
+      <rect x="40" y="60" width="16" height="9" rx="4" transform="rotate(22 48 64)"/>
+      <rect x="60" y="60" width="16" height="9" rx="4" transform="rotate(-16 68 64)"/>
+    </g>
+    <ellipse cx="52" cy="56" rx="4" ry="2" fill="#FFF6DA" opacity="0.7"/>
+    <circle cx="66" cy="68" r="2.4" fill="#3E8E3C"/>
+    <circle cx="40" cy="66" r="2" fill="#3E8E3C"/>
+    <circle cx="58" cy="72" r="1.8" fill="#2E7A2E"/>
+    <path d="M76 62 q8 -6 12 2 q-6 6 -12 -2 Z" fill="#4FAE3E"/>
+    <path d="M16 64 Q16 104 60 104 Q104 104 104 64 Z" fill="url(#bowl)"/>
+    <path d="M16 64 Q16 104 60 104 Q104 104 104 64" stroke="#C9BFAD" stroke-width="2.4"/>
+    <path d="M24 78 Q40 88 60 88" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  </g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DAD2C6"/>
+    </linearGradient>
+    <linearGradient id="momo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCD2BF"/>
+    </linearGradient>
+    <radialGradient id="chutney" cx="0.4" cy="0.35" r="0.85">
+      <stop offset="0" stop-color="#F0552E"/>
+      <stop offset="1" stop-color="#A3160C"/>
+    </radialGradient>
+    <filter id="ds" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#5a4a2a" flood-opacity="0.24"/>
+    </filter>
+  </defs>
+  <g filter="url(#ds)">
+    <ellipse cx="56" cy="88" rx="50" ry="18" fill="url(#plate)"/>
+    <ellipse cx="56" cy="86" rx="42" ry="13" fill="#F6F0E4"/>
+    <g>
+      <path d="M30 82 Q30 58 46 58 Q62 58 62 82 Q46 90 30 82 Z" fill="url(#momo)"/>
+      <path d="M46 58 L38 76 M46 58 L46 78 M46 58 L54 76" stroke="#E2D8C6" stroke-width="1.6"/>
+    </g>
+    <g>
+      <path d="M50 80 Q50 54 66 54 Q82 54 82 80 Q66 88 50 80 Z" fill="url(#momo)"/>
+      <path d="M66 54 L58 74 M66 54 L66 76 M66 54 L74 74" stroke="#E2D8C6" stroke-width="1.6"/>
+    </g>
+    <g>
+      <path d="M70 86 Q70 64 84 64 Q98 64 98 86 Q84 94 70 86 Z" fill="url(#momo)"/>
+      <path d="M84 64 L77 82 M84 64 L84 84 M84 64 L91 82" stroke="#E2D8C6" stroke-width="1.6"/>
+    </g>
+    <ellipse cx="90" cy="94" rx="17" ry="9" fill="#EDE7DD"/>
+    <ellipse cx="90" cy="92" rx="12" ry="6" fill="url(#chutney)"/>
+    <ellipse cx="86" cy="90" rx="4" ry="2" fill="#FFB199" opacity="0.6"/>
+    <path d="M30 76 Q46 70 60 76" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  </g>
+</svg>

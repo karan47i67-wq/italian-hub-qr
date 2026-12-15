@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <defs>
+    <linearGradient id="meat" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F0603A"/>
+      <stop offset="0.55" stop-color="#C4281C"/>
+      <stop offset="1" stop-color="#8C140E"/>
+    </linearGradient>
+    <linearGradient id="kebab" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C43A22"/>
+      <stop offset="1" stop-color="#7E1509"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFB27A"/>
+      <stop offset="1" stop-color="#E0532A"/>
+    </linearGradient>
+    <filter id="ds" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#5c1206" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <g filter="url(#ds)">
+    <g transform="translate(2 -2) rotate(-15 46 42)">
+      <path d="M26 22 Q58 10 72 30 Q84 48 60 60 Q34 72 22 50 Q12 34 26 22 Z" fill="url(#meat)"/>
+      <path d="M30 26 Q54 18 64 32" stroke="url(#glow)" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+      <rect x="68" y="24" width="22" height="8" rx="4" fill="#F6ECD8"/>
+      <circle cx="92" cy="23" r="6" fill="#F6ECD8"/>
+      <circle cx="92" cy="33" r="6" fill="#F6ECD8"/>
+      <ellipse cx="44" cy="38" rx="9" ry="3.6" fill="#701007" opacity="0.55"/>
+      <ellipse cx="54" cy="31" rx="7" ry="3" fill="#701007" opacity="0.5"/>
+      <ellipse cx="36" cy="47" rx="6" ry="2.6" fill="#701007" opacity="0.45"/>
+    </g>
+    <rect x="12" y="84" width="96" height="5" rx="2.5" fill="#C8935A"/>
+    <rect x="18" y="72" width="22" height="24" rx="10" fill="url(#kebab)"/>
+    <rect x="48" y="72" width="22" height="24" rx="10" fill="url(#kebab)"/>
+    <rect x="78" y="72" width="22" height="24" rx="10" fill="url(#kebab)"/>
+    <ellipse cx="27" cy="79" rx="7" ry="2.6" fill="#F0A088" opacity="0.5"/>
+    <ellipse cx="57" cy="79" rx="7" ry="2.6" fill="#F0A088" opacity="0.5"/>
+    <ellipse cx="87" cy="79" rx="7" ry="2.6" fill="#F0A088" opacity="0.5"/>
+  </g>
+</svg>

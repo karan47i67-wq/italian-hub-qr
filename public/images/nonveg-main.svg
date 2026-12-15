@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" fill="none">
+  <defs>
+    <linearGradient id="kadhai" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4B5563"/>
+      <stop offset="1" stop-color="#1F2937"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9CA3AF"/>
+      <stop offset="1" stop-color="#4B5563"/>
+    </linearGradient>
+    <radialGradient id="gravy" cx="0.4" cy="0.32" r="0.85">
+      <stop offset="0" stop-color="#FF7A55"/>
+      <stop offset="0.5" stop-color="#E23A1E"/>
+      <stop offset="1" stop-color="#9E1408"/>
+    </radialGradient>
+    <linearGradient id="chicken" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD9A8"/>
+      <stop offset="1" stop-color="#E08A3C"/>
+    </linearGradient>
+    <filter id="ds" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#6a1008" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <g filter="url(#ds)">
+    <path d="M44 20 q5 -8 0 -16" stroke="#E2D3BC" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+    <path d="M64 18 q5 -8 0 -16" stroke="#E2D3BC" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+    <path d="M12 60 h96 l-9 34 q-2 8 -10 8 H31 q-8 0 -10 -8 Z" fill="url(#kadhai)"/>
+    <ellipse cx="60" cy="60" rx="48" ry="14" fill="url(#rim)"/>
+    <ellipse cx="60" cy="60" rx="42" ry="11.5" fill="#2B3440"/>
+    <ellipse cx="60" cy="61" rx="39" ry="10" fill="url(#gravy)"/>
+    <path d="M36 58 q8 -7 16 -2 q2 8 -6 11 q-9 2 -10 -9 Z" fill="url(#chicken)"/>
+    <path d="M58 56 q9 -6 16 -1 q2 8 -5 11 q-10 2 -11 -10 Z" fill="url(#chicken)"/>
+    <path d="M78 60 q7 -6 13 -1 q2 7 -5 10 q-8 2 -8 -9 Z" fill="url(#chicken)"/>
+    <ellipse cx="60" cy="60" rx="14" ry="4.5" fill="#FF5A2A" opacity="0.3"/>
+    <ellipse cx="48" cy="70" rx="7" ry="3" fill="#FFE0B8" opacity="0.65"/>
+    <ellipse cx="66" cy="70" rx="7" ry="3" fill="#FFE0B8" opacity="0.65"/>
+    <circle cx="60" cy="65" r="2" fill="#3E8E3C"/>
+    <path d="M30 52 q14 -6 30 -2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+    <ellipse cx="60" cy="88" rx="26" ry="6" fill="#D97706" opacity="0.85"/>
+  </g>
+</svg>

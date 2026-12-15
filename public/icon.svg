@@ -1,0 +1,8 @@
+<svg xmlns="http://w3.org" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#14100A"/>
+  <circle cx="256" cy="256" r="210" fill="#1F180E" stroke="#F5C542" stroke-width="16"/>
+  <polygon points="150,250 175,165 220,215 256,145 292,215 337,165 362,250" fill="#F5C542"/>
+  <rect x="150" y="262" width="212" height="22" rx="8" fill="#D99B16"/>
+  <text x="256" y="348" text-anchor="middle" fill="#F5C542" font-family="Helvetica,Arial,sans-serif" font-weight="900" font-size="44" letter-spacing="2">GOLDEN</text>
+  <text x="256" y="392" text-anchor="middle" fill="#FAF6EE" font-family="Helvetica,Arial,sans-serif" font-weight="800" font-size="32" letter-spacing="4">FOOD</text>
+</svg>
