@@ -284,7 +284,49 @@ export default function CustomerPage() {
               autoComplete="off"
             />
             {query && (
-              <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", padding: "5px 11px", borderRadius: "999px", background: "rgba(22,163,74,0.12)", border: "1px solid #16A34A", color: "#15803D", fontSize: "11.5px", fontWeight: 800 }}>🌿 100% Pure Veg Menu</span>
+              <button type="button" className="search-clear" onClick={() => setQuery('')} aria-label="Clear search">
+                <X size={14} strokeWidth={3} />
+              </button>
+            )}
+          </div>
+
+<div style={{ display: "flex", gap: "8px", width: "100%", marginTop: "8px" }}>
+          <button
+            type="button"
+            className={`veg-switch ${pureVeg ? 'on' : ''}`}
+            role="switch"
+            aria-checked={pureVeg}
+            onClick={() => {
+              setPureVeg((v) => {
+                const next = !v;
+                if (next) setNonVegOnly(false);
+                return next;
+              });
+            }}
+          >
+            <span className="veg-track" aria-hidden="true">
+              <span className="veg-knob" />
+            </span>
+            <span className="veg-label">Pure Veg</span>
+          </button>
+          <button
+            type="button"
+            className={`veg-switch nonveg-switch ${nonVegOnly ? 'on' : ''}`}
+            role="switch"
+            aria-checked={nonVegOnly}
+            onClick={() => {
+              setNonVegOnly((v) => {
+                const next = !v;
+                if (next) setPureVeg(false);
+                return next;
+              });
+            }}
+          >
+            <span className="veg-track" aria-hidden="true">
+              <span className="veg-knob" />
+            </span>
+            <span className="veg-label">Non-Veg</span>
+          </button>
           </div>
         </div>
 
