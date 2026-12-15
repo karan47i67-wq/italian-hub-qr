@@ -96,7 +96,7 @@ function PinGate({ onUnlock }) {
               style={{ fontSize: '15px', letterSpacing: 'normal', textAlign: 'left', marginBottom: '10px' }}
               type="email"
               autoComplete="email"
-              placeholder="Staff Email (e.g. owner@goldenfood.in)"
+              placeholder="Staff Email (e.g. owner@italianhub.in)"
               value={email}
               onChange={(e) => { setEmail(e.target.value); setErr(''); }}
               required
