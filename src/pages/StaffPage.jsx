@@ -428,7 +428,7 @@ function OrderCard({ order, isNew, onReady, onComplete, onReject, onVerifyPaymen
   );
 }
 
-function MenuRow({ item, onSavePrice, onToggleStock }) {
+function MenuRow({ item, isHot, onToggleHot, onSavePrice, onToggleStock }) {
   const [price, setPrice] = useState(String(item.price));
 
   useEffect(() => {
@@ -448,6 +448,7 @@ function MenuRow({ item, onSavePrice, onToggleStock }) {
       <div className="mg-info">
         <span className="mg-name">{item.name}</span>
         <span className="mg-cat">{item.category}</span>
+        <button type="button" onClick={onToggleHot} style={{ marginTop: "4px", padding: "3px 8px", borderRadius: "999px", border: isHot ? "1px solid #F59E0B" : "1px solid rgba(148,163,184,0.35)", background: isHot ? "rgba(245,158,11,0.2)" : "transparent", color: isHot ? "#FBBF24" : "#94A3B8", fontSize: "11px", fontWeight: 800, cursor: "pointer" }}>{isHot ? "⭐ Most Selling (ON)" : "☆ Set Most Selling"}</button>
       </div>
       <div className="mg-price">
         <span className="mg-rupee">₹</span>
@@ -1372,6 +1373,32 @@ function MenuManager({ setSettings, items, setItems, shopOpen, upiId, toggleShop
     }
   };
 
+  const toggleHotItem = async (item) => {
+    try {
+      const { supabase, isSupabaseConfigured } = await import('../lib/supabaseClient.js');
+      if (isSupabaseConfigured && supabase) {
+        const { data, error } = await supabase.rpc('staff_toggle_hot_item', {
+          p_pin: pin,
+          p_item_name: item.name,
+        });
+        if (error) throw error;
+        if (Array.isArray(data)) {
+          setHotItems(data);
+          try { localStorage.setItem('ih_hot_items', JSON.stringify(data)); } catch {}
+          setToast((data.includes(item.name) ? '⭐ Added to Most Selling: ' : 'Removed from Most Selling: ') + item.name);
+          return;
+        }
+      }
+      setHotItems((prev) => {
+        const next = prev.includes(item.name) ? prev.filter((x) => x !== item.name) : [...prev, item.name];
+        try { localStorage.setItem('ih_hot_items', JSON.stringify(next)); } catch {}
+        return next;
+      });
+    } catch (e) {
+      setToast(e?.message || 'Could not update Most Selling');
+    }
+  };
+
   const saveSettings = async () => {
     const cleanUpi = String(upi || '').trim() || RESTAURANT.defaultUpi;
     const cleanNewPin = String(newPin || '').trim();
@@ -1430,7 +1457,7 @@ function MenuManager({ setSettings, items, setItems, shopOpen, upiId, toggleShop
           </div>
         </div>
         <ul className="mg-list">
-          {filtered.map((it) => (<MenuRow key={it.id} item={it} onSavePrice={savePrice} onToggleStock={toggleStock} />))}
+          {filtered.map((it) => (<MenuRow key={it.id} item={it} isHot={hotItems.includes(it.name)} onToggleHot={() => toggleHotItem(it)} onSavePrice={savePrice} onToggleStock={toggleStock} />))}
           {filtered.length === 0 && <li className="mg-empty">No items match your search.</li>}
         </ul>
       </section>

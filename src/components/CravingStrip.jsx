@@ -1,20 +1,45 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Flame } from 'lucide-react';
 import { photoFor } from '../lib/foodPhotos.js';
 import { isVeg, rupee } from '../lib/format.js';
+import { supabase, isSupabaseConfigured } from '../lib/supabaseClient.js';
 
-// Crowd-favourite dishes surfaced as a 1-tap swipeable strip.
-const CRAVING_NAMES = [
-  'Veggie Burger',
-  'Veg Momos',
-  'Cheese Margherita 8"',
-  'Tandoori Chicken Half',
-  'Butter Chicken Half (Bone)',
+const DEFAULT_HOT_NAMES = [
+  'Margherita Pizza (Regular)',
+  'Farm House Pizza (Regular)',
+  'Cheese Burger',
+  'White Sauce Pasta (Regular)',
+  'Peri Peri Fries',
   'Cold Coffee',
 ];
 
 export default function CravingStrip({ items, qtyOf, onQuickAdd, onRemove, disabled }) {
-  const picks = CRAVING_NAMES.map((name) => items.find((it) => it.name === name)).filter(Boolean);
+  const [hotNames, setHotNames] = useState(DEFAULT_HOT_NAMES);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function loadHot() {
+      try {
+        if (isSupabaseConfigured && supabase) {
+          const { data } = await supabase.from('app_settings').select('hot_items').eq('id', 1).maybeSingle();
+          if (!cancelled && data && Array.isArray(data.hot_items)) {
+            setHotNames(data.hot_items);
+            try { localStorage.setItem('ih_hot_items', JSON.stringify(data.hot_items)); } catch {}
+            return;
+          }
+        }
+      } catch {}
+      try {
+        const cached = JSON.parse(localStorage.getItem('ih_hot_items') || 'null');
+        if (!cancelled && Array.isArray(cached)) setHotNames(cached);
+      } catch {}
+    }
+    loadHot();
+    const iv = setInterval(loadHot, 8000);
+    return () => { cancelled = true; clearInterval(iv); };
+  }, []);
+
+  const picks = hotNames.map((name) => items.find((it) => it.name === name)).filter(Boolean);
   if (!picks.length) return null;
 
   return (
