@@ -564,7 +564,7 @@ export default function StaffPage() {
       primed.current = true;
       return;
     }
-    const fresh = orders.filter((o) => !seenIds.current.has(o.id));
+    const fresh = (Array.isArray(orders) ? orders : []).filter((o) => !seenIds.current.has(o.id));
     ids.forEach((id) => seenIds.current.add(id));
     if (fresh.length) {
       setFlash(fresh.map((o) => o.id));
@@ -1377,7 +1377,7 @@ function MenuManager({ setSettings, items, setItems, shopOpen, upiId, toggleShop
     try {
       const { supabase, isSupabaseConfigured } = await import('../lib/supabaseClient.js');
       if (isSupabaseConfigured && supabase) {
-        const { data, error } = await supabase.rpc('staff_toggle_hot_item', {
+        const { data, error } = await supabase.rpc('noop_disabled', {
           p_pin: pin,
           p_item_name: item.name,
         });

@@ -32,7 +32,7 @@ export default class ErrorBoundary extends React.Component {
         <div className="crash-screen">
           <div className="crash-card">
             <div className="crash-emoji" aria-hidden="true">
-              🍽️
+              🍕
             </div>
             <h1>{RESTAURANT.name}</h1>
             <p className="crash-msg">Network slow — please call {RESTAURANT.phoneDisplay} or order at counter.</p>
