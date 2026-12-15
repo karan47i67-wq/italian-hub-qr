@@ -2901,3 +2901,50 @@ body:not(:has(.staff-shell)):not(:has(.staff-login)) .crave-add, body:not(:has(.
 body:not(:has(.staff-shell)):not(:has(.staff-login)) .modal-sheet, body:not(:has(.staff-shell)):not(:has(.staff-login)) .confirm-summary, body:not(:has(.staff-shell)):not(:has(.staff-login)) .token-card { background: #FFFFFF !important; color: #111827 !important; border: 1.5px solid rgba(22,163,74,0.25) !important; }
 body:not(:has(.staff-shell)):not(:has(.staff-login)) .text-input { background: #F9FAFB !important; color: #111827 !important; border: 1.5px solid #D1D5DB !important; }
 body:not(:has(.staff-shell)):not(:has(.staff-login)) .token-number { background: none !important; -webkit-text-fill-color: #15803D !important; color: #15803D !important; }
+
+
+/* FORCE ALL MENU CARDS & SEARCH WRAPPER TO CRISP WHITE + READABLE DARK TEXT */
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .controls,
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .controls-inner,
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .search-row,
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .diet-row {
+  background: transparent !important;
+}
+
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .menu-card,
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .dish-card,
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .item-card,
+body:not(:has(.staff-shell)):not(:has(.staff-login)) article[class*="card"] {
+  background: #FFFFFF !important;
+  color: #111827 !important;
+  border: 1.5px solid rgba(22, 163, 74, 0.22) !important;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+}
+
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .menu-card h3,
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .dish-card h3,
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .item-card h3,
+body:not(:has(.staff-shell)):not(:has(.staff-login)) article[class*="card"] h3,
+body:not(:has(.staff-shell)):not(:has(.staff-login)) [class*="title"],
+body:not(:has(.staff-shell)):not(:has(.staff-login)) [class*="name"] {
+  color: #111827 !important;
+  font-weight: 800 !important;
+}
+
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .menu-card p,
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .dish-card p,
+body:not(:has(.staff-shell)):not(:has(.staff-login)) article[class*="card"] p,
+body:not(:has(.staff-shell)):not(:has(.staff-login)) [class*="desc"] {
+  color: #4B5563 !important;
+  font-size: 13px !important;
+}
+
+body:not(:has(.staff-shell)):not(:has(.staff-login)) [class*="price"] {
+  color: #15803D !important;
+  font-weight: 900 !important;
+  font-size: 16px !important;
+}
+
+body:not(:has(.staff-shell)):not(:has(.staff-login)) .veg-switch {
+  display: none !important;
+}

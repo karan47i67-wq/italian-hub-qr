@@ -351,9 +351,7 @@ export default function CustomerPage() {
       </div>
 
       <main className="menu-list">
-        {!searchActive && (
-          <CravingStrip items={items} qtyOf={qtyOf} onQuickAdd={handleAdd} onRemove={remove} disabled={!shopOpen} />
-        )}
+        
 
         {searchActive && (
           <p className="result-note">
