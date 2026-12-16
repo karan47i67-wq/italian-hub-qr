@@ -258,23 +258,28 @@ function isActive(o) {
 }
 
 export async function getActiveOrders() {
-  if (isSupabaseConfigured && supabase) {
-    const { data, error } = await supabase
-      .from('orders')
-      .select('*')
-      .order('created_at', { ascending: false })
-      .limit(100);
-    if (error) {
-      warn('getActiveOrders', error);
-      throw error;
+  try {
+    const res = await fetch(
+      'https://cfiyprmkooojfnwirzjr.supabase.co/rest/v1/orders?select=*&order=token_number.asc&limit=100',
+      {
+        headers: {
+          apikey: 'sb_publishable_bX1RRryw6x7I_ryRpVUZbA_sHBHRZ9f',
+          'Content-Type': 'application/json',
+        },
+      }
+    );
+    if (res.ok) {
+      const data = await res.json();
+      const active = (Array.isArray(data) ? data : []).filter((o) => {
+        const st = String(o.status || '').toUpperCase();
+        return st === 'PREPARING' || st === 'READY';
+      });
+      return active.sort((a, b) => (a.token_number || 0) - (b.token_number || 0));
     }
-    const active = (Array.isArray(data) ? data : []).filter((o) => {
-      const st = String(o.status || '').toUpperCase();
-      return st === 'PREPARING' || st === 'READY';
-    });
-    return active.sort((a, b) => (a.token_number || 0) - (b.token_number || 0));
+  } catch (e) {
+    warn('getActiveOrders fetch', e);
   }
-  return local.getActiveOrders().sort((a, b) => (a.token_number || 0) - (b.token_number || 0));
+  return [];
 }
 
 export async function getOrder(id) {
