@@ -670,7 +670,7 @@ export default function StaffPage() {
       await api.verifyOrderPayment(id);
       setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, payment_verified: true } : o)));
       refreshOrders();
-      setToast('Payment Verified');
+      setToast('Order Verified & Sent to Kitchen!');
     } catch (e) {
       setToast(e?.message || 'Failed to verify payment');
     }
@@ -1159,7 +1159,7 @@ function OrderHistoryTab({ setToast, onDeleted }) {
       'GSTIN Number',
       'FSSAI License',
       'Payment Mode',
-      'Payment Verified',
+      'Order Verified & Sent to Kitchen!',
       'Order Status'
     ];
 

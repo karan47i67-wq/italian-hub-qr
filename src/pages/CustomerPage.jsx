@@ -438,7 +438,7 @@ export default function CustomerPage() {
             </div>
           </div>
           <button type="button" className="order-btn" onClick={handleOrderNow} disabled={!shopOpen || cool > 0}>
-            {cool > 0 ? `Wait ${Math.ceil(cool / 1000)}s` : 'Order Fatafat →'}
+            {cool > 0 ? `Wait ${Math.ceil(cool / 1000)}s` : 'Order →'}
           </button>
         </div>
       )}

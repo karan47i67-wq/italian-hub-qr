@@ -3290,3 +3290,75 @@ body:has(.staff-page) .staff-page .oc-actions {
   grid-template-columns: repeat(2, 1fr) !important;
   gap: 8px !important;
 }
+
+
+/* ==========================================================================
+   CONFIRM ORDER MODAL & CART BAR — CRISP PURE WHITE + FRESH GREEN THEME
+   ========================================================================== */
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-backdrop {
+  background: rgba(15, 23, 42, 0.55) !important;
+  backdrop-filter: blur(6px) !important;
+}
+
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .sheet,
+body:not(:has(.staff-page)):not(:has(.staff-login)) [role="dialog"] {
+  background: #FFFFFF !important;
+  background-color: #FFFFFF !important;
+  color: #111827 !important;
+  border: 1.5px solid rgba(22, 163, 74, 0.25) !important;
+  box-shadow: 0 -10px 35px rgba(15, 23, 42, 0.18) !important;
+}
+
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet h2,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet h3,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet label,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .field-label,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet span {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+}
+
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet input,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet textarea {
+  background: #F9FAFB !important;
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  border: 1.5px solid #D1D5DB !important;
+}
+
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .seg-btn,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .chip-btn,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet button[type="button"]:not(.btn-gold):not(.btn-upi):not(.close-btn) {
+  background: #F3F4F6 !important;
+  color: #1F2937 !important;
+  -webkit-text-fill-color: #1F2937 !important;
+  border: 1.5px solid #D1D5DB !important;
+  font-weight: 700 !important;
+}
+
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .seg-btn.active,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .chip-btn.active {
+  background: #ECFDF5 !important;
+  color: #15803D !important;
+  -webkit-text-fill-color: #15803D !important;
+  border: 2px solid #16A34A !important;
+  font-weight: 800 !important;
+}
+
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .btn-gold,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .btn-upi,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar .btn-gold {
+  background: linear-gradient(135deg, #16A34A, #15803D) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: none !important;
+  font-weight: 800 !important;
+}
+
+body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-count {
+  background: #FFFFFF !important;
+  color: #15803D !important;
+  -webkit-text-fill-color: #15803D !important;
+  font-weight: 900 !important;
+}
