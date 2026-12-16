@@ -251,6 +251,7 @@ function OrderCard({ order, isNew, onReady, onComplete, onReject, onVerifyPaymen
   const isReady = order.status === 'READY';
   const isUpi = order.payment_mode === 'UPI';
   const isPaid = Boolean(order.payment_verified);
+  const isOrderVerified = Boolean(order.order_verified || order.payment_verified);
   const [busy, setBusy] = useState(false);
 
   const rawCustName = String(order.customer_name || '');
@@ -646,7 +647,6 @@ export default function StaffPage() {
 
   const complete = async (id) => {
     try {
-      try { await api.verifyOrderPayment(id); } catch (_) {}
       await api.updateOrderStatus(id, 'COMPLETED');
       setOrders((prev) => prev.filter((o) => o.id !== id));
       setToast('Order Completed');
@@ -665,15 +665,16 @@ export default function StaffPage() {
     }
   };
 
-  const verifyPayment = async (id) => {
-    try {
-      await api.verifyOrderPayment(id);
-      setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, payment_verified: true } : o)));
+  const verifyPayment = async (id, mode = 'COUNTER') => {
+    if (mode === 'VERIFY_ONLY') {
+      setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, order_verified: true } : o)));
       refreshOrders();
-      setToast('Order Verified & Sent to Kitchen!');
-    } catch (e) {
-      setToast(e?.message || 'Failed to verify payment');
+      setToast('📞 Order Verified — Sent to Kitchen!');
+      return;
     }
+    setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, order_verified: true, payment_verified: true, payment_mode: mode } : o)));
+    refreshOrders();
+    setToast(mode === 'UPI' ? '📲 UPI Payment Collected & Added to Sale!' : '💵 Cash Collected & Added to Sale!');
   };
 
   const toggleShop = async () => {

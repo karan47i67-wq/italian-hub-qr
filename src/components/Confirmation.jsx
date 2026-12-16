@@ -91,6 +91,7 @@ export default function Confirmation({ order, upiId, onNewOrder }) {
   const currentStatus = (liveOrder?.status || 'PREPARING').toUpperCase();
   const isCancelled = currentStatus === 'CANCELLED';
   const isPaid = liveOrder?.payment_verified === true;
+  const isOrderVerified = liveOrder?.order_verified === true || isPaid;
   const [secsLeft, setSecsLeft] = useState(0);
   const [cancelling, setCancelling] = useState(false);
   const [cancelErr, setCancelErr] = useState('');
@@ -133,7 +134,7 @@ export default function Confirmation({ order, upiId, onNewOrder }) {
   let stepIndex = 0;
   if (currentStatus === 'READY' || currentStatus === 'COMPLETED') {
     stepIndex = 2;
-  } else if (isPaid) {
+  } else if (isOrderVerified) {
     stepIndex = 1;
   }
 
@@ -176,8 +177,8 @@ export default function Confirmation({ order, upiId, onNewOrder }) {
           <div className="eta-pill">
             {isCancelled
               ? '❌ Cancelled by counter'
-              : isPaid
-              ? '🍳 Preparing · 15–20 mins'
+              : isOrderVerified
+              ? '🍳 Order Verified · Preparing (15–20 mins)'
               : (isDelivery ? '⏳ Home Delivery — Pending Verification' : '⏳ Pay at Counter to Start Cooking')}
           </div>
         </div>
