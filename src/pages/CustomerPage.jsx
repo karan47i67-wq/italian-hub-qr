@@ -441,15 +441,7 @@ export default function CustomerPage() {
                 boxShadow: '0 2px 8px rgba(0,0,0,0.25)',
               }}
             >
-              <span
-                style={{
-                  width: 15,
-                  height: 15,
-                  borderRadius: '50%',
-                  background: '#16A34A',
-                  display: 'block',
-                }}
-              />
+              <span style={{ fontSize: 22, lineHeight: 1 }}>🍕</span>
             </div>
             <div className="cart-info">
               <span className="cart-count">
