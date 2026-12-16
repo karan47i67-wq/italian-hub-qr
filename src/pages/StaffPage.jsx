@@ -156,7 +156,7 @@ function getGstConfig() {
   return { enabled: false, rate: 5, gstin: '', fssai: '' };
 }
 
-function printGoldenFoodBill(order) {
+function printThe-Italian-HubBill(order) {
   const cfg = getGstConfig();
   const subTotal = Math.round(Number(order.total) || 0);
   const rate = cfg.enabled ? (Number(cfg.rate) || 5) : 0;
@@ -455,7 +455,7 @@ function OrderCard({ order, isNew, onReady, onComplete, onReject, onVerifyPaymen
         <button
           type="button"
           className="btn btn-ghost"
-          onClick={() => printGoldenFoodBill(order)}
+          onClick={() => printThe-Italian-HubBill(order)}
           style={{ borderColor: '#F5C542', color: '#F5C542' }}
         >
           🖨️ Print Bill
@@ -1325,7 +1325,7 @@ function OrderHistoryTab({ setToast, onDeleted }) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `Golden-Food-Excel-Report-${dateFilter || 'All-Dates'}.csv`;
+    a.download = `The-Italian-Hub-Excel-Report-${dateFilter || 'All-Dates'}.csv`;
     document.body.appendChild(a);
     a.click();
     a.remove();
