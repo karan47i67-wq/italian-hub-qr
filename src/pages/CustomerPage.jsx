@@ -278,7 +278,7 @@ export default function CustomerPage() {
             <input
               className="search-input"
               type="search"
-              placeholder="Search Paneer, Momos, Butter Chicken…"
+              placeholder="Search Paneer, Momos, Cheese Blast Pizza…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               autoComplete="off"

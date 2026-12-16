@@ -3241,3 +3241,18 @@ body:has(.staff-page) .staff-page .staff-kpis > div {
   background: #1E293B !important;
   border: 1.5px solid #334155 !important;
 }
+
+/* MOBILE GUI POLISH — REMOVE BLACK STICKY STRIP & FIX RATING PILL */
+body:not(:has(.staff-page)):not(:has(.staff-login)) .sticky-bar,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .sticky-controls,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .controls,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .pills {
+  background: #FAF9F6 !important;
+  background-color: #FAF9F6 !important;
+  border-color: rgba(22, 163, 74, 0.14) !important;
+}
+body:not(:has(.staff-page)):not(:has(.staff-login)) .hero-rating {
+  background: #FFFFFF !important;
+  color: #1F2937 !important;
+  border: 1.5px solid rgba(22, 163, 74, 0.25) !important;
+}
