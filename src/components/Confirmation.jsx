@@ -3,10 +3,10 @@ import Confetti from './Confetti.jsx';
 import * as api from '../lib/api.js';
 import { RESTAURANT, rupee } from '../lib/format.js';
 
-const STEPS = [
-  { key: 'SENT', label: 'Pay at Counter', icon: '💵' },
+const getSteps = (isDeliv) => [
+  { key: 'SENT', label: isDeliv ? 'Order Placed' : 'Pay at Counter', icon: isDeliv ? '✅' : '💵' },
   { key: 'KITCHEN', label: 'Preparing in Kitchen', icon: '🍳' },
-  { key: 'READY', label: 'Ready to Serve!', icon: '🔔' },
+  { key: 'READY', label: isDeliv ? 'Out for Delivery!' : 'Ready to Serve!', icon: isDeliv ? '🛵' : '🔔' },
 ];
 
 function playCustomerReadyBell() {
@@ -70,7 +70,7 @@ export default function Confirmation({ order, upiId, onNewOrder }) {
             playCustomerReadyBell();
             if ('Notification' in window && Notification.permission === 'granted') {
               try {
-                new Notification('🎉 Order Ready — Golden Food', {
+                new Notification('🎉 Order Ready — The Italian Hub', {
                   body: `Token #${fresh.token_number || ''} is READY! Please collect from counter / rider on the way.`,
                   icon: '/icon-512.png',
                 });
@@ -136,7 +136,7 @@ export default function Confirmation({ order, upiId, onNewOrder }) {
     stepIndex = 1;
   }
 
-  const progress = (stepIndex / (STEPS.length - 1)) * 100;
+  const progress = (stepIndex / (getSteps(isDelivery).length - 1)) * 100;
   const activeUpiId = (upiId || RESTAURANT.defaultUpi).trim();
 
   const copyUpi = async () => {
@@ -194,13 +194,21 @@ export default function Confirmation({ order, upiId, onNewOrder }) {
               textAlign: 'center',
             }}
           >
-            <div style={{ fontWeight: 800, color: '#F5C542', fontSize: '15px', marginBottom: '6px' }}>
-              {liveOrder.payment_mode === 'UPI'
-                ? `📲 Pay ${rupee(liveOrder.total)} via UPI at Counter`
-                : `💵 Pay ${rupee(liveOrder.total)} Cash at Counter`}
+            <div style={{ fontWeight: 800, color: isDelivery ? '#15803D' : '#F5C542', fontSize: '15px', marginBottom: '6px' }}>
+              {isDelivery
+                ? (liveOrder.payment_mode === 'UPI'
+                    ? `📲 Pay ${rupee(liveOrder.total)} via UPI (Delivery)`
+                    : `💵 Cash on Delivery (COD) — ${rupee(liveOrder.total)}`)
+                : (liveOrder.payment_mode === 'UPI'
+                    ? `📲 Pay ${rupee(liveOrder.total)} via UPI at Counter`
+                    : `💵 Pay ${rupee(liveOrder.total)} Cash at Counter`)}
             </div>
             <p style={{ fontSize: '13px', opacity: 0.95, marginBottom: liveOrder.payment_mode === 'UPI' ? '10px' : '0' }}>
-              Please pay at the counter and show <strong>Token #{liveOrder.token_number}</strong> so kitchen starts preparing your order.
+              {isDelivery ? (
+                <>Our delivery rider will deliver your order (<strong>Token #{liveOrder.token_number}</strong>) and collect <strong>{rupee(liveOrder.total)}</strong> at your doorstep.</>
+              ) : (
+                <>Please pay at the counter and show <strong>Token #{liveOrder.token_number}</strong> so kitchen starts preparing your order.</>
+              )}
             </p>
             {liveOrder.payment_mode === 'UPI' && (
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontSize: '13px', flexWrap: 'wrap' }}>
@@ -228,7 +236,7 @@ export default function Confirmation({ order, upiId, onNewOrder }) {
         {!isCancelled && (
           <div className="progress-track">
             <div className="progress-fill" style={{ width: `${progress}%` }} />
-            {STEPS.map((s, i) => (
+            {getSteps(isDelivery).map((s, i) => (
               <div
                 key={s.key}
                 className={`progress-step ${i <= stepIndex ? 'done' : ''} ${
@@ -248,7 +256,7 @@ export default function Confirmation({ order, upiId, onNewOrder }) {
           {isCancelled
             ? '❌ This order was cancelled by the restaurant. Please contact the counter if you need help.'
             : currentStatus === 'READY'
-            ? '🔔 Your order is ready — please collect it at the counter.'
+            ? (isDelivery ? '🛵 Your order is ready & out for delivery to your address!' : '🔔 Your order is ready — please collect it at the counter.')
             : currentStatus === 'COMPLETED'
             ? '✅ Order completed. Thank you, enjoy your meal!'
             : !isPaid
@@ -259,21 +267,31 @@ export default function Confirmation({ order, upiId, onNewOrder }) {
         <div className="confirm-summary">
           <div className="cs-row">
             <span>Name</span>
-            <strong>{liveOrder.customer_name}</strong>
+            <strong>{cleanName}</strong>
           </div>
           <div className="cs-row">
             <span>Type</span>
             <strong>
-              {liveOrder.order_type === 'PACK'
+              {isDelivery
+                ? '🛵 Home Delivery'
+                : isPack
                 ? '🥡 Pack / Takeaway'
                 : '🍽️ Eat Here'}
             </strong>
           </div>
+          {isDelivery && parsedAddr && (
+            <div className="cs-row">
+              <span>Address</span>
+              <strong style={{ textAlign: 'right', maxWidth: '65%' }}>📍 {parsedAddr}</strong>
+            </div>
+          )}
           <div className="cs-row">
             <span>Payment</span>
             <strong>
               {isPaid
                 ? `✅ ${liveOrder.payment_mode === 'UPI' ? 'UPI' : 'Cash'} Paid (Verified)`
+                : isDelivery
+                ? `💵 ${liveOrder.payment_mode === 'UPI' ? 'UPI on Delivery' : 'Cash on Delivery (COD)'}`
                 : `⏳ Pay ${liveOrder.payment_mode === 'UPI' ? 'UPI' : 'Cash'} at Counter (Pending)`}
             </strong>
           </div>
