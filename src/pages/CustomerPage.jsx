@@ -426,10 +426,30 @@ export default function CustomerPage() {
       {count > 0 && (
         <div className={`cart-bar ${cartBump ? 'bump' : ''}`}>
           <div className="cart-left">
-            <div className="cart-thumbs" aria-hidden="true">
-              {cartPreview.map((c) => (
-                <span key={c.id} className="cart-thumb" />
-              ))}
+            <div
+              aria-hidden="true"
+              style={{
+                width: 34,
+                height: 34,
+                borderRadius: 8,
+                background: '#FFFFFF',
+                border: '2.5px solid #16A34A',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
+                boxShadow: '0 2px 8px rgba(0,0,0,0.25)',
+              }}
+            >
+              <span
+                style={{
+                  width: 15,
+                  height: 15,
+                  borderRadius: '50%',
+                  background: '#16A34A',
+                  display: 'block',
+                }}
+              />
             </div>
             <div className="cart-info">
               <span className="cart-count">

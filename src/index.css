@@ -3525,39 +3525,19 @@ body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .field div[styl
 }
 
 
-/* ==========================================================================
-   FLOATING CART BAR — AUTHENTIC 100% PURE VEG SYMBOL (FSSAI GREEN DOT)
-   ========================================================================== */
-body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar > div:first-child,
-body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar .cart-badge,
-body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar .cart-icon {
-  width: 34px !important;
-  height: 34px !important;
-  min-width: 34px !important;
-  background: #FFFFFF !important;
-  background-color: #FFFFFF !important;
-  border: 2.5px solid #16A34A !important;
-  border-radius: 8px !important;
-  position: relative !important;
-  display: inline-flex !important;
+
+/* CLEAN FLOATING CART BAR — 100% PURE VEG SYMBOL + CLEAN TEXT */
+body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar .cart-left {
+  display: flex !important;
   align-items: center !important;
-  justify-content: center !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
-  flex-shrink: 0 !important;
+  gap: 12px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  width: auto !important;
+  height: auto !important;
 }
 
-body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar > div:first-child::after,
-body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar .cart-badge::after,
-body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar .cart-icon::after {
-  content: "" !important;
-  width: 15px !important;
-  height: 15px !important;
-  border-radius: 50% !important;
-  background: #16A34A !important;
-  display: block !important;
-}
-
-/* Clean white text for "1 item" instead of orange pill */
 body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar .cart-count {
   background: transparent !important;
   color: #E2E8F0 !important;
