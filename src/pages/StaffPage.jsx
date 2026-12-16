@@ -672,7 +672,7 @@ export default function StaffPage() {
     <div className="page staff-page">
       <header className="staff-header">
         <div className="sh-left">
-          <div className="brand-logo small" aria-hidden="true">🍽️</div>
+          <img src="/icon-512.png?v=5" alt="The Italian Hub" style={{ width: 42, height: 42, borderRadius: 12, flexShrink: 0, boxShadow: "0 4px 12px rgba(22,163,74,0.35)" }} />
           <div>
             <h1 className="sh-title">Staff Panel</h1>
             <p className="sh-sub">{RESTAURANT.name}</p>
@@ -704,17 +704,17 @@ export default function StaffPage() {
         </div>
       )}
 
-      {syncError && <div className="mode-banner">{syncError}</div>}
+      
 
       <section style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '10px', margin: '12px 16px 0' }}>
-        <div style={{ background: '#1c1915', border: '1px solid #3a3122', borderRadius: '12px', padding: '12px' }}>
+        <div style={{ background: '#1E293B', border: '1.5px solid #334155', borderRadius: '12px', padding: '12px' }}>
           <div style={{ fontSize: '11px', opacity: 0.75 }}>TODAY&apos;S VERIFIED SALE</div>
           <div style={{ fontSize: '20px', fontWeight: 800, color: '#F5C542' }}>{rupee(summary.totalSale)}</div>
           <div style={{ fontSize: '11px', opacity: 0.7 }}>
             {summary.completedCount} done · {summary.pendingPaymentCount || 0} unpaid
           </div>
         </div>
-        <div style={{ background: '#1c1915', border: '1px solid #3a3122', borderRadius: '12px', padding: '12px' }}>
+        <div style={{ background: '#1E293B', border: '1.5px solid #334155', borderRadius: '12px', padding: '12px' }}>
           <div style={{ fontSize: '11px', opacity: 0.75 }}>UPI vs CASH (VERIFIED)</div>
           <div style={{ fontSize: '14px', fontWeight: 700, color: '#4ade80', marginTop: '4px' }}>📲 UPI: {rupee(summary.upiSale)}</div>
           <div style={{ fontSize: '14px', fontWeight: 700, color: '#60a5fa' }}>💵 Cash: {rupee(summary.counterSale)}</div>
@@ -891,7 +891,7 @@ function CounterOrderPOS({ items, onCreated, setToast }) {
                 style={{
                   padding: '6px 11px',
                   borderRadius: '8px',
-                  border: posTable === t ? '1.5px solid #F5C542' : '1px solid #3a3122',
+                  border: posTable === t ? '1.5px solid #F5C542' : '1px solid #334155',
                   background: posTable === t ? '#F5C542' : '#1E293B',
                   color: posTable === t ? '#1E293B' : '#FAF6EE',
                   fontWeight: 800,
@@ -933,7 +933,7 @@ function CounterOrderPOS({ items, onCreated, setToast }) {
                 whiteSpace: 'nowrap',
                 padding: '6px 12px',
                 borderRadius: '999px',
-                border: posCat === c ? '1.5px solid #F5C542' : '1px solid #3a3122',
+                border: posCat === c ? '1.5px solid #F5C542' : '1px solid #334155',
                 background: posCat === c ? '#F5C542' : '#1E293B',
                 color: posCat === c ? '#1E293B' : '#FAF6EE',
                 fontWeight: 700,
@@ -963,7 +963,7 @@ function CounterOrderPOS({ items, onCreated, setToast }) {
               onClick={() => addItem(it)}
               style={{
                 background: '#221d17',
-                border: '1px solid #3a3122',
+                border: '1px solid #334155',
                 borderRadius: '10px',
                 padding: '10px',
                 textAlign: 'left',
