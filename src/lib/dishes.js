@@ -1,4 +1,4 @@
-// A unique, appetizing one-line description for every dish on the GOLDEN FOOD
+// A unique, appetizing one-line description for every dish on the THE ITALIAN HUB
 // menu. Implemented as an ordered rule list: the FIRST matching pattern wins, so
 // specific dishes are listed before generic ones. Nothing here ever throws.
 //
@@ -59,12 +59,12 @@ const RULES = [
   [/tandoori chi burger/i, 'Smoky tandoori chicken patty burger'],
   [/chi kebab burger/i, 'Chicken kebab patty burger with creamy sauces'],
   [/mutton burger/i, 'Juicy minced-mutton patty burger, rich & spiced'],
-  [/gsl chi burger/i, 'Golden Food special — loaded chicken burger'],
+  [/gsl chi burger/i, 'The Italian Hub special — loaded chicken burger'],
   [/kfc chi burger/i, 'Crispy fried-chicken burger, KFC-style'],
   [/tandoori burger/i, 'Smoky tandoori-spiced veg patty burger'],
   [/big burger/i, 'Double-size veg burger for the seriously hungry'],
   [/paneer burger/i, 'Crumb-fried paneer patty burger, crisp & juicy'],
-  [/gsl veg burger/i, 'Golden Food special — loaded veg burger'],
+  [/gsl veg burger/i, 'The Italian Hub special — loaded veg burger'],
 
   /* --------------------------------- PIZZA --------------------------------- */
   [/cheese margherita|margherita/i, 'Classic Margherita with stretchy mozzarella & tomato'],
@@ -74,20 +74,20 @@ const RULES = [
   [/farm house/i, 'Loaded farmhouse pizza with onion, capsicum & cheese'],
   [/achari paneer/i, 'Achari-spiced paneer on a tangy tomato base'],
   [/paneer pizza/i, 'Soft paneer cubes over melty mozzarella'],
-  [/gsl veg pizza/i, 'Golden Food special — signature loaded veg pizza'],
+  [/gsl veg pizza/i, 'The Italian Hub special — signature loaded veg pizza'],
   [/tandoori chi pizza/i, 'Smoky tandoori chicken on a cheesy base'],
   [/chicken kebab pizza/i, 'Chicken kebab & cheese on a crisp base'],
-  [/gsl chicken pizza/i, 'Golden Food special — signature loaded chicken pizza'],
+  [/gsl chicken pizza/i, 'The Italian Hub special — signature loaded chicken pizza'],
   [/chicken pizza/i, 'Tender chicken & mozzarella on a thin crust'],
 
   /* ------------------------------- SANDWICH ------------------------------- */
   [/aloo ticki sand|ticki sand/i, 'Spiced potato tikki grilled between soft bread'],
   [/cheese corn sand/i, 'Sweet corn & cheese in golden toasted bread'],
   [/paneer sandwich/i, 'Soft spiced paneer filling in grilled bread'],
-  [/gsl veg sandwich/i, 'Golden Food special — loaded veg sandwich'],
+  [/gsl veg sandwich/i, 'The Italian Hub special — loaded veg sandwich'],
   [/egg sandwich/i, 'Fluffy seasoned egg filling in grilled bread'],
   [/tandoori chi sand/i, 'Smoky tandoori chicken in toasted bread'],
-  [/gsl chi sandwich/i, 'Golden Food special — loaded chicken sandwich'],
+  [/gsl chi sandwich/i, 'The Italian Hub special — loaded chicken sandwich'],
   [/chi sandwich/i, 'Shredded chicken & mayo in grilled bread'],
   [/veg sandwich/i, 'Fresh veggies & chutney in toasted bread'],
 
@@ -95,21 +95,21 @@ const RULES = [
   [/red sauce/i, 'Penne in a tangy tomato-basil red sauce'],
   [/white sauce/i, 'Creamy, cheesy white-sauce pasta'],
   [/mix sauce/i, 'Pasta in a rich red-and-white blended sauce'],
-  [/gsl veg pasta/i, 'Golden Food special — cheesy loaded veg pasta'],
-  [/gsl chicken pasta/i, 'Golden Food special — creamy chicken pasta'],
+  [/gsl veg pasta/i, 'The Italian Hub special — cheesy loaded veg pasta'],
+  [/gsl chicken pasta/i, 'The Italian Hub special — creamy chicken pasta'],
   [/chicken pasta/i, 'Pasta tossed with tender chicken & herbs'],
 
   /* --------------------------------- WRAPS --------------------------------- */
   [/cheese corn wrap/i, 'Sweet corn & cheese rolled in a soft roti'],
   [/paneer wrap/i, 'Spiced paneer rolled in a warm tortilla'],
   [/tandoori wrap/i, 'Smoky tandoori veg filling in a soft wrap'],
-  [/gsl veg wrap/i, 'Golden Food special — loaded veg wrap'],
+  [/gsl veg wrap/i, 'The Italian Hub special — loaded veg wrap'],
   [/kathi roll/i, 'Kolkata-style kathi roll, tangy & spiced'],
   [/egg wrap/i, 'Fluffy egg & veggies rolled in a soft wrap'],
   [/crispy chi wrap/i, 'Crispy fried chicken rolled in a soft wrap'],
   [/cheese chi wrap/i, 'Chicken & melting cheese in a warm wrap'],
   [/tandoori chi wrap/i, 'Tandoori chicken wrapped with onions & sauce'],
-  [/gsl chi wrap/i, 'Golden Food special — loaded chicken wrap'],
+  [/gsl chi wrap/i, 'The Italian Hub special — loaded chicken wrap'],
   [/chi wrap/i, 'Juicy chicken & sauces in a soft wrap'],
   [/veg wrap/i, 'Crunchy veggies & chutney in a soft wrap'],
 
@@ -119,8 +119,8 @@ const RULES = [
   [/chilli garlic chi noodle/i, 'Bold chilli-garlic noodles with chicken'],
   [/chilli garlic noodle/i, 'Bold chilli-garlic veg noodles'],
   [/sweet corn noodle/i, 'Noodles tossed with sweet corn & veggies'],
-  [/gsl chi noodle/i, 'Golden Food special — chicken noodles'],
-  [/gsl noodle/i, 'Golden Food special — signature veg noodles'],
+  [/gsl chi noodle/i, 'The Italian Hub special — chicken noodles'],
+  [/gsl noodle/i, 'The Italian Hub special — signature veg noodles'],
   [/chi noodle/i, 'Hakka noodles tossed with tender chicken'],
 
   /* ------------------------------ MANCHURIAN ------------------------------ */
@@ -128,9 +128,9 @@ const RULES = [
   [/gravy manchurian/i, 'Veg Manchurian balls in a tangy, glossy gravy'],
   [/chess manchurian|cheese manchurian/i, 'Cheese-stuffed Manchurian balls in a saucy toss'],
   [/paneer manchurian/i, 'Paneer Manchurian in a spicy Indo-Chinese sauce'],
-  [/gsl chi manchurian/i, 'Golden Food special — chicken Manchurian'],
+  [/gsl chi manchurian/i, 'The Italian Hub special — chicken Manchurian'],
   [/chi manchurian/i, 'Chicken Manchurian, saucy & spicy'],
-  [/gsl manchurian/i, 'Golden Food special — signature Manchurian'],
+  [/gsl manchurian/i, 'The Italian Hub special — signature Manchurian'],
 
   /* --------------------------------- SOUP --------------------------------- */
   [/chicken manchow/i, 'Spicy chicken Manchow soup with crispy noodle topping'],

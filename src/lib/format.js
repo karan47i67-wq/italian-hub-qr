@@ -15,6 +15,7 @@ export const RESTAURANT = {
 
 export const LIMITS = {
   maxItems: 20,
+  cooldownSec: 45,
   maxTotal: 2500,
   cooldownMs: 60 * 1000,
 };

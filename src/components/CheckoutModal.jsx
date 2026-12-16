@@ -127,6 +127,12 @@ export default function CheckoutModal({ open, onClose, cart, total, count, onSub
 
   const askFinalConfirm = (mode) => {
     if (submitting) return;
+    const lastTs = Number(localStorage.getItem('ih_last_order_ts') || 0);
+    if (Date.now() - lastTs < 45000) {
+      const waitS = Math.ceil((45000 - (Date.now() - lastTs)) / 1000);
+      setError(`Please wait ${waitS}s before placing another order.`);
+      return;
+    }
     const validationErr = isValidCustomerDetails(name, phone);
     if (validationErr) {
       setError(validationErr);
@@ -149,6 +155,12 @@ export default function CheckoutModal({ open, onClose, cart, total, count, onSub
 
   const submit = async (mode) => {
     if (submitting) return;
+    const lastTs = Number(localStorage.getItem('ih_last_order_ts') || 0);
+    if (Date.now() - lastTs < 45000) {
+      const waitS = Math.ceil((45000 - (Date.now() - lastTs)) / 1000);
+      setError(`Please wait ${waitS}s before placing another order.`);
+      return;
+    }
     const validationErr = isValidCustomerDetails(name, phone);
     if (validationErr) {
       setError(validationErr);
