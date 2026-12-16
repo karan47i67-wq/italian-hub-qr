@@ -3022,3 +3022,65 @@ body:has(.staff-page), body:has(.staff-login), .staff-page, .staff-login {
   border: none !important;
   color: #F8FAFC !important;
 }
+
+/* HIGH-SPECIFICITY STAFF PANEL DARK MODE & CRISP WHITE TEXT OVERRIDE */
+body:has(.staff-page) .staff-page h1,
+body:has(.staff-page) .staff-page h2,
+body:has(.staff-page) .staff-page h3,
+body:has(.staff-page) .staff-page .panel-title,
+body:has(.staff-page) .staff-page .mg-name,
+body:has(.staff-page) .staff-page .mg-row span,
+body:has(.staff-page) .staff-page [class*="name"],
+body:has(.staff-page) .staff-page [class*="title"],
+body:has(.staff-page) .staff-page label,
+body:has(.staff-page) .staff-page .field-label {
+  color: #F8FAFC !important;
+  -webkit-text-fill-color: #F8FAFC !important;
+  opacity: 1 !important;
+}
+
+body:has(.staff-page) .staff-page .mg-cat,
+body:has(.staff-page) .staff-page .panel-sub {
+  color: #CBD5E1 !important;
+  -webkit-text-fill-color: #CBD5E1 !important;
+}
+
+body:has(.staff-page) .staff-page .mg-row {
+  background: #0F172A !important;
+  border: 1px solid #334155 !important;
+  border-radius: 12px !important;
+  padding: 10px 12px !important;
+}
+
+body:has(.staff-page) .staff-page .mg-price {
+  background: #1E293B !important;
+  border: 1.5px solid #475569 !important;
+  border-radius: 10px !important;
+  padding: 4px 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+body:has(.staff-page) .staff-page .mg-rupee,
+body:has(.staff-page) .staff-page .mg-price-input {
+  background: transparent !important;
+  border: none !important;
+  color: #FBBF24 !important;
+  -webkit-text-fill-color: #FBBF24 !important;
+  font-weight: 900 !important;
+  font-size: 15px !important;
+  box-shadow: none !important;
+}
+
+body:has(.staff-page) .staff-page .search-box {
+  background: #0F172A !important;
+  border: 1.5px solid #475569 !important;
+}
+
+body:has(.staff-page) .staff-page .search-input {
+  background: transparent !important;
+  border: none !important;
+  color: #F8FAFC !important;
+  -webkit-text-fill-color: #F8FAFC !important;
+}
