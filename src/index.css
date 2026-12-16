@@ -3256,3 +3256,37 @@ body:not(:has(.staff-page)):not(:has(.staff-login)) .hero-rating {
   color: #1F2937 !important;
   border: 1.5px solid rgba(22, 163, 74, 0.25) !important;
 }
+
+
+/* ==========================================================================
+   INDUSTRY-GRADE PRODUCTION POLISH (CUSTOMER & STAFF PANELS)
+   ========================================================================== */
+body:not(:has(.staff-page)):not(:has(.staff-login)) .btn-gold,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar {
+  background: linear-gradient(135deg, #16A34A, #15803D) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.01em !important;
+}
+
+body:not(:has(.staff-page)):not(:has(.staff-login)) .confirm-screen {
+  background: #FAF9F6 !important;
+  color: #111827 !important;
+}
+
+/* Staff Order Card Action Buttons — Full Text Visibility, Zero Clipping */
+body:has(.staff-page) .staff-page .order-card .btn {
+  white-space: normal !important;
+  line-height: 1.25 !important;
+  padding: 10px 12px !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  border-radius: 10px !important;
+}
+
+body:has(.staff-page) .staff-page .oc-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 8px !important;
+}

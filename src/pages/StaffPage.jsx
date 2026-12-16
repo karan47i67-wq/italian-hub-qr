@@ -533,6 +533,7 @@ export default function StaffPage() {
 
   useEffect(() => {
     if (!authed) return;
+    try { const k = 'ih_maint_' + new Date().toISOString().slice(0,10); if (!localStorage.getItem(k) && supabase) { localStorage.setItem(k, '1'); supabase.rpc('daily_maintenance_cleanup').catch(()=>{}); } } catch(_){}
     api.getTodaySummary().then(setSummary).catch(() => {});
   }, [authed, orders]);
 
