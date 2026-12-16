@@ -3212,3 +3212,25 @@ body:has(.staff-page) .staff-page .pos-cats button {
   border-left-width: 1.5px !important;
   border-radius: 999px !important;
 }
+
+
+/* STAFF PANEL — REMOVE ALL BROWN CARDS & SET CLEAN DEEP SLATE (#1E293B) */
+body:has(.staff-page) .staff-page [class*="card"],
+body:has(.staff-page) .staff-page [class*="stat"],
+body:has(.staff-page) .staff-page [class*="sale"],
+body:has(.staff-page) .staff-page [class*="summary"],
+body:has(.staff-page) .staff-page [class*="banner"],
+body:has(.staff-page) .staff-page [class*="alert"],
+body:has(.staff-page) .staff-page section {
+  background: #1E293B !important;
+  background-color: #1E293B !important;
+  border: 1.5px solid #334155 !important;
+  color: #F8FAFC !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+}
+
+body:has(.staff-page) .staff-page [class*="stat"] strong,
+body:has(.staff-page) .staff-page [class*="sale"] strong {
+  color: #4ADE80 !important;
+  -webkit-text-fill-color: #4ADE80 !important;
+}
