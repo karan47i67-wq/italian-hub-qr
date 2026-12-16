@@ -1,4 +1,4 @@
-# GOLDEN FOOD — Scan &amp; Order
+# The Italian hub — Scan &amp; Order
 
 Fast "scan, tap, order in 5 seconds" ordering app for **GOLDEN FOOD** (Veg &amp; Non-Veg),
 Rurka Kalan, Near Sandhu Palace, Jalandhar · 📞 83607-70566.
