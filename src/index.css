@@ -3084,3 +3084,20 @@ body:has(.staff-page) .staff-page .search-input {
   color: #F8FAFC !important;
   -webkit-text-fill-color: #F8FAFC !important;
 }
+
+/* STAFF PANEL — DARK INPUT BOXES WITH BRIGHT WHITE TEXT */
+body:has(.staff-page) .staff-page input,
+body:has(.staff-page) .staff-page select,
+body:has(.staff-page) .staff-page textarea,
+body:has(.staff-page) .staff-page .text-input {
+  background: #0F172A !important;
+  background-color: #0F172A !important;
+  color: #F8FAFC !important;
+  -webkit-text-fill-color: #F8FAFC !important;
+  border: 1.5px solid #475569 !important;
+}
+
+body:has(.staff-page) .staff-page input::placeholder {
+  color: #94A3B8 !important;
+  -webkit-text-fill-color: #94A3B8 !important;
+}
