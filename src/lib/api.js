@@ -262,13 +262,17 @@ export async function getActiveOrders() {
     const { data, error } = await supabase
       .from('orders')
       .select('*')
-      .in('status', ['PREPARING', 'READY'])
-      .order('token_number', { ascending: true });
+      .order('created_at', { ascending: false })
+      .limit(100);
     if (error) {
       warn('getActiveOrders', error);
       throw error;
     }
-    return Array.isArray(data) ? data.sort((a, b) => (a.token_number || 0) - (b.token_number || 0)) : [];
+    const active = (Array.isArray(data) ? data : []).filter((o) => {
+      const st = String(o.status || '').toUpperCase();
+      return st === 'PREPARING' || st === 'READY';
+    });
+    return active.sort((a, b) => (a.token_number || 0) - (b.token_number || 0));
   }
   return local.getActiveOrders().sort((a, b) => (a.token_number || 0) - (b.token_number || 0));
 }
