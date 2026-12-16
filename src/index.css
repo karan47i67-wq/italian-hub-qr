@@ -3234,3 +3234,10 @@ body:has(.staff-page) .staff-page [class*="sale"] strong {
   color: #4ADE80 !important;
   -webkit-text-fill-color: #4ADE80 !important;
 }
+
+body:has(.staff-page) .staff-page .kpi-grid > div,
+body:has(.staff-page) .staff-page .metrics > div,
+body:has(.staff-page) .staff-page .staff-kpis > div {
+  background: #1E293B !important;
+  border: 1.5px solid #334155 !important;
+}

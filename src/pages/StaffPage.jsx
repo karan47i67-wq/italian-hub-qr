@@ -298,7 +298,7 @@ function OrderCard({ order, isNew, onReady, onComplete, onReject, onVerifyPaymen
       <div className="oc-head">
         <div className="oc-token">{cardTableNo ? (
   <span style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', whiteSpace: 'nowrap', padding: '5px 13px', borderRadius: '10px', background: 'linear-gradient(135deg, #F5C542, #D99B16)', color: '#14100A', fontSize: '16px', fontWeight: 900, letterSpacing: '0.5px', boxShadow: '0 3px 12px rgba(245,197,66,0.4)' }}>
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', whiteSpace: 'nowrap', padding: '5px 13px', borderRadius: '10px', background: 'linear-gradient(135deg, #F5C542, #D99B16)', color: '#1E293B', fontSize: '16px', fontWeight: 900, letterSpacing: '0.5px', boxShadow: '0 3px 12px rgba(245,197,66,0.4)' }}>
       🪑 TABLE #{cardTableNo}
     </span>
     <span style={{ fontSize: '15px', fontWeight: 800, color: '#FAF6EE', opacity: 0.9 }}>
@@ -892,8 +892,8 @@ function CounterOrderPOS({ items, onCreated, setToast }) {
                   padding: '6px 11px',
                   borderRadius: '8px',
                   border: posTable === t ? '1.5px solid #F5C542' : '1px solid #3a3122',
-                  background: posTable === t ? '#F5C542' : '#1b1610',
-                  color: posTable === t ? '#14100A' : '#FAF6EE',
+                  background: posTable === t ? '#F5C542' : '#1E293B',
+                  color: posTable === t ? '#1E293B' : '#FAF6EE',
                   fontWeight: 800,
                   fontSize: '12px',
                   cursor: 'pointer',
@@ -934,8 +934,8 @@ function CounterOrderPOS({ items, onCreated, setToast }) {
                 padding: '6px 12px',
                 borderRadius: '999px',
                 border: posCat === c ? '1.5px solid #F5C542' : '1px solid #3a3122',
-                background: posCat === c ? '#F5C542' : '#1b1610',
-                color: posCat === c ? '#14100A' : '#FAF6EE',
+                background: posCat === c ? '#F5C542' : '#1E293B',
+                color: posCat === c ? '#1E293B' : '#FAF6EE',
                 fontWeight: 700,
                 fontSize: '12px',
                 cursor: 'pointer',
