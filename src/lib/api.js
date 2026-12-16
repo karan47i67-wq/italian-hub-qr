@@ -306,46 +306,35 @@ export async function getOrder(id) {
 }
 
 export async function updateOrderStatus(id, status) {
-  const res = await fetch('https://cfiyprmkooojfnwirzjr.supabase.co/rest/v1/orders?id=eq.' + id, {
-    method: 'PATCH',
-    headers: {
-      apikey: 'sb_publishable_bX1RRryw6x7I_ryRpVUZbA_sHBHRZ9f',
-      'Content-Type': 'application/json',
-      Prefer: 'return=minimal',
-    },
-    body: JSON.stringify({ status: String(status || '').toUpperCase() }),
+  const pin = getStoredPin() || '7860';
+  const res = await fetch('https://cfiyprmkooojfnwirzjr.supabase.co/rest/v1/rpc/staff_update_order_status', {
+    method: 'POST',
+    headers: { apikey: 'sb_publishable_bX1RRryw6x7I_ryRpVUZbA_sHBHRZ9f', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_pin: pin, p_order_id: id, p_status: String(status || '').toUpperCase() }),
   });
-  if (!res.ok) throw new Error('Failed to update status (' + res.status + ')');
+  if (!res.ok) throw new Error('Failed to update status (Check Staff PIN)');
   return true;
 }
 
 export async function verifyOrderOnly(id) {
-  const res = await fetch('https://cfiyprmkooojfnwirzjr.supabase.co/rest/v1/orders?id=eq.' + id, {
-    method: 'PATCH',
-    headers: {
-      apikey: 'sb_publishable_bX1RRryw6x7I_ryRpVUZbA_sHBHRZ9f',
-      'Content-Type': 'application/json',
-      Prefer: 'return=minimal',
-    },
-    body: JSON.stringify({ order_verified: true }),
+  const pin = getStoredPin() || '7860';
+  const res = await fetch('https://cfiyprmkooojfnwirzjr.supabase.co/rest/v1/rpc/staff_verify_order_only', {
+    method: 'POST',
+    headers: { apikey: 'sb_publishable_bX1RRryw6x7I_ryRpVUZbA_sHBHRZ9f', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_pin: pin, p_order_id: id }),
   });
-  if (!res.ok) throw new Error('Could not verify order (' + res.status + ')');
+  if (!res.ok) throw new Error('Failed to verify order (Check Staff PIN)');
   return true;
 }
 
 export async function verifyOrderPayment(id, collectedMode = '') {
-  const patch = { payment_verified: true, order_verified: true };
-  if (collectedMode === 'UPI' || collectedMode === 'COUNTER') patch.payment_mode = collectedMode;
-  const res = await fetch('https://cfiyprmkooojfnwirzjr.supabase.co/rest/v1/orders?id=eq.' + id, {
-    method: 'PATCH',
-    headers: {
-      apikey: 'sb_publishable_bX1RRryw6x7I_ryRpVUZbA_sHBHRZ9f',
-      'Content-Type': 'application/json',
-      Prefer: 'return=minimal',
-    },
-    body: JSON.stringify(patch),
+  const pin = getStoredPin() || '7860';
+  const res = await fetch('https://cfiyprmkooojfnwirzjr.supabase.co/rest/v1/rpc/staff_verify_payment_mode', {
+    method: 'POST',
+    headers: { apikey: 'sb_publishable_bX1RRryw6x7I_ryRpVUZbA_sHBHRZ9f', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_pin: pin, p_order_id: id, p_mode: collectedMode }),
   });
-  if (!res.ok) throw new Error('Could not mark payment collected (' + res.status + ')');
+  if (!res.ok) throw new Error('Failed to mark payment collected (Check Staff PIN)');
   return true;
 }
 
