@@ -264,8 +264,7 @@ export async function getActiveOrders() {
       {
         headers: {
           apikey: 'sb_publishable_bX1RRryw6x7I_ryRpVUZbA_sHBHRZ9f',
-          Authorization: 'Bearer sb_publishable_bX1RRryw6x7I_ryRpVUZbA_sHBHRZ9f',
-          'Content-Type': 'application/json',
+                    'Content-Type': 'application/json',
         },
       }
     );
