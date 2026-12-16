@@ -502,7 +502,7 @@ export default function StaffPage() {
     return () => sub?.subscription?.unsubscribe();
   }, []);
   const [tab, setTab] = useState('orders');
-  const [soundOn, setSoundOn] = useState(false);
+  const [soundOn, setSoundOn] = useState(() => { try { return localStorage.getItem('ih_staff_sound') !== 'off'; } catch { return true; } });
   const [flash, setFlash] = useState([]);
   const [toast, setToast] = useState('');
   const [wakeState, setWakeState] = useState('off');
@@ -626,7 +626,22 @@ export default function StaffPage() {
     setAuthed(false);
   };
 
-  const enableSound = async () => {
+  useEffect(() => {
+    if (!soundOn) return undefined;
+    const unlockAudio = () => {
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          const c = new AC();
+          if (c.state === 'suspended') c.resume().catch(() => {});
+        }
+      } catch (_) {}
+    };
+    window.addEventListener('pointerdown', unlockAudio, { once: true });
+    return () => window.removeEventListener('pointerdown', unlockAudio);
+  }, [soundOn]);
+
+  const toggleSound = async () => {
     await ring();
     setSoundOn(true);
   };
@@ -701,13 +716,20 @@ export default function StaffPage() {
           <button type="button" className="btn btn-ghost btn-sm" onClick={refreshOrders} title="Refresh orders">
             🔄 Refresh
           </button>
-          {!soundOn ? (
-            <button type="button" className="btn btn-gold btn-sm" onClick={enableSound}>
-              🔔 Enable Sound
-            </button>
-          ) : (
-            <span className="chip chip-ok">🔔 Sound On</span>
-          )}
+          <button
+            type="button"
+            className={`btn btn-sm ${soundOn ? 'btn-ready' : 'btn-ghost'}`}
+            onClick={async () => {
+              const next = !soundOn;
+              setSoundOn(next);
+              try { localStorage.setItem('ih_staff_sound', next ? 'on' : 'off'); } catch (_) {}
+              if (next) await ring();
+              setToast(next ? '🔔 Kitchen Bell Sound ON' : '🔇 Kitchen Bell Muted by Owner');
+            }}
+            title="Only owner can mute/unmute kitchen bell"
+          >
+            {soundOn ? '🔔 Sound On' : '🔇 Sound Off'}
+          </button>
           <span className={`chip ${wakeState === 'on' ? 'chip-ok' : 'chip-warn'}`}>
             {wakeState === 'on' ? '💡 Awake' : '💤 Sleep'}
           </span>

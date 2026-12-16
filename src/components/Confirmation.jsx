@@ -1,3 +1,4 @@
+import { playOrderDoneSound } from '../lib/sounds.js';
 import React, { useEffect, useRef, useState } from 'react';
 import Confetti from './Confetti.jsx';
 import * as api from '../lib/api.js';
@@ -56,7 +57,8 @@ export default function Confirmation({ order, upiId, onNewOrder }) {
 
   useEffect(() => {
     setLiveOrder(order);
-  }, [order]);
+    if (order && String(order.status || "").toUpperCase() !== "CANCELLED") playOrderDoneSound();
+  }, [order?.id]);
 
   useEffect(() => {
     let stopped = false;

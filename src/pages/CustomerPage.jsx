@@ -1,3 +1,4 @@
+import { playTapSound } from '../lib/sounds.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   CakeSlice,
@@ -223,7 +224,7 @@ export default function CustomerPage() {
   };
   if (placedOrder) {
     return (
-      <div className="page customer-page">
+      <div className="page customer-page" onClick={(e) => { if (e.target.closest("button")) playTapSound(); }}>
         <Confirmation
           order={placedOrder}
           upiId={upiId}
