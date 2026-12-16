@@ -191,9 +191,9 @@ function printGoldenFoodBill(order) {
   </style>
 </head>
 <body>
-  <h2>GOLDEN FOOD</h2>
-  <div class="c">Rurka Kalan, Near Sandhu Palace</div>
-  <div class="c">Ph: 83607-70566</div>
+  <h2>THE ITALIAN HUB</h2>
+  <div class="c">Rurka Kalan, Near YFC</div>
+  <div class="c">Ph: 62843-50621</div>
   ${cfg.fssai ? `<div class="c">FSSAI: ${String(cfg.fssai).replace(/</g, '&lt;')}</div>` : ''}
   ${cfg.enabled && cfg.gstin ? `<div class="c"><strong>GSTIN: ${String(cfg.gstin).replace(/</g, '&lt;')}</strong></div>` : ''}
   <div class="line"></div>
@@ -275,8 +275,8 @@ function OrderCard({ order, isNew, onReady, onComplete, onReject, onVerifyPaymen
       .join('');
     win.document.write(`
       <html><body style="font-family:monospace;padding:12px;width:260px">
-        <h3 style="text-align:center;margin:0">GOLDEN FOOD</h3>
-        <p style="text-align:center;margin:4px 0">Rurka Kalan · 83607-70566</p>
+        <h3 style="text-align:center;margin:0">THE ITALIAN HUB</h3>
+        <p style="text-align:center;margin:4px 0">Rurka Kalan · 62843-50621</p>
         <hr/>
         <h2 style="text-align:center;margin:6px 0">TOKEN #${order.token_number}</h2>
         <p style="margin:2px 0"><b>Type:</b> ${order.order_type === 'PACK' ? 'PACK' : 'EAT HERE'}</p>
