@@ -3470,3 +3470,20 @@ body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet [class*="type"]
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
+
+/* CRISP BUTTON BORDERS FOR EAT HERE / PACK / DELIVERY IN CHECKOUT MODAL */
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet button[type="button"]:not(.close-btn):not(.btn-gold):not(.btn-upi) {
+  border: 1.5px solid #CBD5E1 !important;
+  border-radius: 12px !important;
+  background: #F8FAFC !important;
+  color: #0F172A !important;
+  -webkit-text-fill-color: #0F172A !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
+}
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet button[type="button"].active:not(.close-btn):not(.btn-gold):not(.btn-upi),
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet button[aria-pressed="true"]:not(.close-btn):not(.btn-gold):not(.btn-upi) {
+  border: 2px solid #15803D !important;
+  background: #16A34A !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
