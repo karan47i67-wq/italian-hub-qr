@@ -1,3 +1,4 @@
+import { playStaffBell4x } from '../lib/sounds.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import QRPoster from '../components/QRPoster.jsx';
 import * as api from '../lib/api.js';
@@ -586,7 +587,7 @@ export default function StaffPage() {
     ids.forEach((id) => seenIds.current.add(id));
     if (fresh.length) {
       setFlash(fresh.map((o) => o.id));
-      if (soundOn) ring();
+      if (soundOn) { playStaffBell4x(); playStaffBell4x(); ring(); }
       setTimeout(() => setFlash([]), 6000);
     }
   }, [orders, authed, soundOn, ring]);
@@ -597,7 +598,7 @@ export default function StaffPage() {
     const hasPending = orders.some((o) => o.status === 'PREPARING');
     if (!hasPending) return undefined;
     const iv = setInterval(() => {
-      ring();
+      playStaffBell4x(); ring();
     }, 15000);
     return () => clearInterval(iv);
   }, [authed, soundOn, orders, ring]);
@@ -642,7 +643,7 @@ export default function StaffPage() {
   }, [soundOn]);
 
   const toggleSound = async () => {
-    await ring();
+    await playStaffBell4x(); ring();
     setSoundOn(true);
   };
 
@@ -723,7 +724,7 @@ export default function StaffPage() {
               const next = !soundOn;
               setSoundOn(next);
               try { localStorage.setItem('ih_staff_sound', next ? 'on' : 'off'); } catch (_) {}
-              if (next) await ring();
+              if (next) await playStaffBell4x(); ring();
               setToast(next ? '🔔 Kitchen Bell Sound ON' : '🔇 Kitchen Bell Muted by Owner');
             }}
             title="Only owner can mute/unmute kitchen bell"

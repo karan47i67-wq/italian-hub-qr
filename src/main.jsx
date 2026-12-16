@@ -1,3 +1,4 @@
+import { playTapSound, unlockAudioCtx } from './lib/sounds.js';
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.unregister())).catch(() => {});
 }
@@ -20,3 +21,12 @@ createRoot(container).render(
     </BrowserRouter>
   </ErrorBoundary>
 );
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('pointerdown', (e) => {
+    unlockAudioCtx();
+    if (!window.location.pathname.startsWith('/staff') && e.target && e.target.closest('button')) {
+      playTapSound();
+    }
+  }, { passive: true });
+}
