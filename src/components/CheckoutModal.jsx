@@ -237,7 +237,7 @@ export default function CheckoutModal({ open, onClose, cart, total, count, onSub
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '6px' }}>
               {[{ id: 'EAT_HERE', label: '🍽️ Eat Here' }, { id: 'PACK', label: '🥡 Pack' }, { id: 'DELIVERY', label: '🛵 Delivery' }].map((opt) => (
                 <button key={opt.id} type="button" onClick={() => { setOrderType(opt.id); setError(''); }} disabled={!!submitting}
-                  style={{ padding: '10px 6px', borderRadius: '10px', border: orderType === opt.id ? '1.5px solid #F5C542' : '1px solid rgba(255,255,255,0.14)', background: orderType === opt.id ? 'rgba(245,197,66,0.18)' : 'rgba(255,255,255,0.04)', color: orderType === opt.id ? '#F5C542' : '#0F172A', fontWeight: 800, fontSize: '12.5px', cursor: 'pointer' }}>
+                  style={{ padding: '11px 6px', borderRadius: '12px', border: orderType === opt.id ? '2px solid #15803D' : '1.5px solid #CBD5E1', background: orderType === opt.id ? '#16A34A' : '#F8FAFC', color: orderType === opt.id ? '#FFFFFF' : '#0F172A', fontWeight: 800, fontSize: '12.5px', cursor: 'pointer', boxShadow: orderType === opt.id ? '0 4px 10px rgba(22,163,74,0.25)' : '0 1px 2px rgba(0,0,0,0.05)' }}>
                   {opt.label}
                 </button>
               ))}
@@ -338,15 +338,17 @@ export default function CheckoutModal({ open, onClose, cart, total, count, onSub
             style={{
               padding: '8px 10px',
               borderRadius: '8px',
-              background: 'rgba(245, 197, 66, 0.12)',
-              border: '1px solid #F5C542',
-              color: '#F5C542',
-              fontSize: '12px',
+              background: orderType === 'DELIVERY' ? '#ECFDF5' : '#FEFCE8',
+              border: orderType === 'DELIVERY' ? '1.5px solid #16A34A' : '1.5px solid #EAB308',
+              color: orderType === 'DELIVERY' ? '#15803D' : '#854D0E',
+              fontSize: '12.5px',
               textAlign: 'center',
-              fontWeight: 600,
+              fontWeight: 700,
             }}
           >
-            ℹ️ Both Cash &amp; UPI payments are accepted at the counter only.
+            {orderType === 'DELIVERY'
+              ? '🛵 Pay Cash on Delivery (COD) or UPI to our delivery rider at your doorstep.'
+              : 'ℹ️ Both Cash & UPI payments are accepted at the counter only.'}
           </div>
 
           {overLimit && (
@@ -417,7 +419,7 @@ export default function CheckoutModal({ open, onClose, cart, total, count, onSub
               }}
               onClick={(e) => e.stopPropagation()}
             >
-              <h3 style={{ margin: '0 0 8px', color: '#F5C542', fontSize: '18px' }}>Confirm Your Order?</h3>
+              <h3 style={{ margin: '0 0 8px', color: '#15803D', fontSize: '18px' }}>Confirm Your Order?</h3>
               <p style={{ margin: '0 0 12px', fontSize: '13px', opacity: 0.85 }}>
                 Please verify your details before sending to kitchen:
               </p>
@@ -426,7 +428,7 @@ export default function CheckoutModal({ open, onClose, cart, total, count, onSub
                 <div><strong>Mobile:</strong> {phone}</div>
                 <div><strong>Type:</strong> {orderType === 'DELIVERY' ? '🛵 Home Delivery' : orderType === 'PACK' ? '🥡 Pack (Takeaway)' : `🍽️ Eat Here${tableNo ? ` (Table #${tableNo})` : ''}`}</div>{orderType === 'DELIVERY' && <div><strong>Address:</strong> {address.trim()}</div>}
                 <div><strong>Payment:</strong> {confirmMode === 'UPI' ? (orderType === 'DELIVERY' ? '📲 UPI on Delivery' : '📲 UPI at Counter') : (orderType === 'DELIVERY' ? '💵 Cash on Delivery (COD)' : '💵 Cash at Counter')}</div>
-                <div style={{ color: '#F5C542', fontSize: '15px', marginTop: '4px' }}>
+                <div style={{ color: '#15803D', fontSize: '15px', marginTop: '4px' }}>
                   <strong>Total Payable: {rupee(total)}</strong>
                 </div>
               </div>

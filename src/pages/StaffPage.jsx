@@ -368,23 +368,69 @@ function OrderCard({ order, isNew, onReady, onComplete, onReject, onVerifyPaymen
         <strong>{rupee(order.total)}</strong>
       </div>
 
-      {!isPaid && (
-        <div style={{ marginBottom: '8px' }}>
+      {!isOrderVerified && (
+        <div style={{ marginTop: '10px' }}>
           <button
             type="button"
-            className="btn btn-gold w-full"
+            className="btn btn-ready w-full"
             disabled={busy}
             onClick={async () => {
               if (busy) return;
               setBusy(true);
               try {
-                await onVerifyPayment();
+                await api.verifyOrderOnly(order.id);
+                onVerifyPayment(order.id, 'VERIFY_ONLY');
+              } catch (e) {
+                alert(e?.message || 'Failed to verify order');
               } finally {
                 setBusy(false);
               }
             }}
           >
-            {busy ? 'Verifying...' : `₹ Verify ${isUpi ? 'UPI' : 'Cash'} Payment Received`}
+            {busy ? 'Verifying...' : delivMatch ? '📞 Verify Order by Calling' : '✓ Verify Order'}
+          </button>
+        </div>
+      )}
+
+      {isOrderVerified && !isPaid && (
+        <div style={{ marginTop: '10px', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+          <button
+            type="button"
+            className="btn btn-ready"
+            disabled={busy}
+            onClick={async () => {
+              if (busy) return;
+              setBusy(true);
+              try {
+                await api.verifyOrderPayment(order.id, 'COUNTER');
+                onVerifyPayment(order.id, 'COUNTER');
+              } catch (e) {
+                alert(e?.message || 'Failed');
+              } finally {
+                setBusy(false);
+              }
+            }}
+          >
+            💵 Cash Collected
+          </button>
+          <button
+            type="button"
+            className="btn btn-upi"
+            disabled={busy}
+            onClick={async () => {
+              if (busy) return;
+              setBusy(true);
+              try {
+                await api.verifyOrderPayment(order.id, 'UPI');
+                onVerifyPayment(order.id, 'UPI');
+              } catch (e) {
+                alert(e?.message || 'Failed');
+              } finally {
+                setBusy(false);
+              }
+            }}
+          >
+            📲 UPI Collected
           </button>
         </div>
       )}
