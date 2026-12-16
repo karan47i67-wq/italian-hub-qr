@@ -3101,3 +3101,54 @@ body:has(.staff-page) .staff-page input::placeholder {
   color: #94A3B8 !important;
   -webkit-text-fill-color: #94A3B8 !important;
 }
+
+/* STAFF PANEL — COMPLETE DARK SLATE & HIGH-CONTRAST POLISH */
+body:has(.staff-page) .staff-page .tabs .tab-btn:not(.active),
+body:has(.staff-page) .staff-page button.btn-ghost {
+  background: #1E293B !important;
+  color: #E2E8F0 !important;
+  -webkit-text-fill-color: #E2E8F0 !important;
+  border: 1.5px solid #334155 !important;
+}
+
+body:has(.staff-page) .staff-page .tabs .tab-btn.active {
+  background: linear-gradient(135deg, #22C55E, #16A34A) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border-color: #22C55E !important;
+}
+
+body:has(.staff-page) .staff-page .tab-badge,
+body:has(.staff-page) .staff-page .tab-btn span {
+  background: #0F172A !important;
+  color: #FBBF24 !important;
+  -webkit-text-fill-color: #FBBF24 !important;
+  padding: 2px 7px !important;
+  border-radius: 999px !important;
+}
+
+body:has(.staff-page) .staff-page .search-box,
+body:has(.staff-page) .staff-page .search-row {
+  background: #0F172A !important;
+  border: 1.5px solid #475569 !important;
+  border-radius: 12px !important;
+}
+
+body:has(.staff-page) .staff-page .search-ico {
+  background: transparent !important;
+  color: #94A3B8 !important;
+}
+
+body:has(.staff-page) .staff-page .pos-item,
+body:has(.staff-page) .staff-page .pos-grid button {
+  background: #0F172A !important;
+  border: 1.5px solid #334155 !important;
+  color: #F8FAFC !important;
+  border-radius: 12px !important;
+}
+
+body:has(.staff-page) .staff-page .pos-grid button strong,
+body:has(.staff-page) .staff-page .pos-grid button span:last-child {
+  color: #4ADE80 !important;
+  -webkit-text-fill-color: #4ADE80 !important;
+}
