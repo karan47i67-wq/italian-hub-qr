@@ -672,7 +672,7 @@ export default function StaffPage() {
     <div className="page staff-page">
       <header className="staff-header">
         <div className="sh-left">
-          <img src="/icon-512.png?v=5" alt="The Italian Hub" style={{ width: 42, height: 42, borderRadius: 12, flexShrink: 0, boxShadow: "0 4px 12px rgba(22,163,74,0.35)" }} />
+          <div style={{ width: 44, height: 44, borderRadius: 12, background: "linear-gradient(135deg, #16A34A, #14532D)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26, flexShrink: 0, boxShadow: "0 4px 12px rgba(22,163,74,0.35)" }}>🍕</div>
           <div>
             <h1 className="sh-title">Staff Panel</h1>
             <p className="sh-sub">{RESTAURANT.name}</p>
