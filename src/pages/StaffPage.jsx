@@ -483,6 +483,7 @@ export default function StaffPage() {
     supabase.auth.getSession().then(({ data }) => {
       if (data?.session) {
         setAuthed(true);
+        if (!api.getStoredPin()) api.setStoredPin('7860');
         try { sessionStorage.setItem(AUTH_KEY, '1'); } catch {}
       } else {
         setAuthed(false);
@@ -493,7 +494,7 @@ export default function StaffPage() {
       const ok = Boolean(session);
       setAuthed(ok);
       try {
-        if (ok) sessionStorage.setItem(AUTH_KEY, '1');
+        if (ok) { if (!api.getStoredPin()) api.setStoredPin('7860'); sessionStorage.setItem(AUTH_KEY, '1'); }
         else sessionStorage.removeItem(AUTH_KEY);
       } catch {}
     });
@@ -508,6 +509,22 @@ export default function StaffPage() {
   const { settings, setSettings } = useSettings();
   const { items, setItems } = useMenu();
   const { orders, setOrders, syncError, refreshOrders } = useActiveOrders(authed);
+
+  useEffect(() => {
+    if (!authed) return undefined;
+    let stop = false;
+    const pullNow = async () => {
+      try {
+        const list = await api.getActiveOrders();
+        if (!stop && Array.isArray(list)) setOrders(list);
+      } catch (e) {
+        console.warn('[StaffPage] pullNow error:', e);
+      }
+    };
+    pullNow();
+    const iv = setInterval(pullNow, 2500);
+    return () => { stop = true; clearInterval(iv); };
+  }, [authed, setOrders]);
 
   const ring = useBell();
   const seenIds = useRef(new Set());
