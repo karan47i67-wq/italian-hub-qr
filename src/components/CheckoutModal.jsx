@@ -173,7 +173,7 @@ export default function CheckoutModal({ open, onClose, cart, total, count, onSub
     try {
       const ok = await onSubmit({
         customer_name: (orderType === 'DELIVERY' ? '[DELIVERY: ' + address.trim() + '] ' : (tableNo ? '[Table #' + tableNo + '] ' : '')) + trimmed + ' (' + cleanPhone + ')' + (cookNotes.length ? ' [NOTE: ' + cookNotes.join(', ') + ']' : ''),
-        order_type: orderType,
+        order_type: (mode === 'DELIVERY' || orderType === 'DELIVERY') ? 'DELIVERY' : orderType,
         payment_mode: mode,
       });
       if (!ok) setSubmitting(null);

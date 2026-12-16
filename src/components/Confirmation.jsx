@@ -4,7 +4,7 @@ import * as api from '../lib/api.js';
 import { RESTAURANT, rupee } from '../lib/format.js';
 
 const getSteps = (isDeliv) => [
-  { key: 'SENT', label: isDeliv ? 'Order Placed' : 'Pay at Counter', icon: isDeliv ? '✅' : '💵' },
+  { key: 'SENT', label: isDeliv ? 'Verify Order' : 'Pay at Counter', icon: isDeliv ? '✅' : '💵' },
   { key: 'KITCHEN', label: 'Preparing in Kitchen', icon: '🍳' },
   { key: 'READY', label: isDeliv ? 'Out for Delivery!' : 'Ready to Serve!', icon: isDeliv ? '🛵' : '🔔' },
 ];
@@ -121,7 +121,8 @@ export default function Confirmation({ order, upiId, onNewOrder }) {
     }
   };
   const isUpi = String(liveOrder?.payment_mode || '').toUpperCase() === 'UPI';
-  const isDelivery = String(liveOrder?.order_type || '').toUpperCase() === 'DELIVERY';
+  const rawCheck = String(liveOrder?.customer_name || '');
+  const isDelivery = String(liveOrder?.order_type || '').toUpperCase() === 'DELIVERY' || /^\[DELIVERY:/i.test(rawCheck);
   const isPack = String(liveOrder?.order_type || '').toUpperCase() === 'PACK';
   const rawC = String(liveOrder?.customer_name || 'Guest');
   const dm = rawC.match(/^\[DELIVERY:\s*([^\]]+)\]\s*/i);
@@ -132,7 +133,7 @@ export default function Confirmation({ order, upiId, onNewOrder }) {
   let stepIndex = 0;
   if (currentStatus === 'READY' || currentStatus === 'COMPLETED') {
     stepIndex = 2;
-  } else if (isPaid || isDelivery) {
+  } else if (isPaid) {
     stepIndex = 1;
   }
 
@@ -177,7 +178,7 @@ export default function Confirmation({ order, upiId, onNewOrder }) {
               ? '❌ Cancelled by counter'
               : isPaid
               ? '🍳 Preparing · 15–20 mins'
-              : (isDelivery ? '🛵 Home Delivery — Preparing in Kitchen' : '⏳ Pay at Counter to Start Cooking')}
+              : (isDelivery ? '⏳ Home Delivery — Pending Verification' : '⏳ Pay at Counter to Start Cooking')}
           </div>
         </div>
       </div>
@@ -260,7 +261,7 @@ export default function Confirmation({ order, upiId, onNewOrder }) {
             : currentStatus === 'COMPLETED'
             ? '✅ Order completed. Thank you, enjoy your meal!'
             : !isPaid
-            ? (isDelivery ? '🛵 Home Delivery Order Confirmed — Kitchen is preparing your food!' : '⏳ Waiting for counter payment verification. Kitchen starts once you pay at counter!')
+            ? (isDelivery ? '⏳ Home Delivery order received! Waiting for restaurant verification before kitchen starts.' : '⏳ Waiting for counter payment verification. Kitchen starts once you pay at counter!')
             : '🍳 Payment verified! Kitchen is preparing your order.'}
         </p>
 

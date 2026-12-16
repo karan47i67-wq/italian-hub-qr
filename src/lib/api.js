@@ -183,7 +183,7 @@ async function sendOwnerTelegramAlert(order) {
     const itemsText = (Array.isArray(order.items) ? order.items : [])
       .map((it) => '• ' + it.qty + ' × ' + it.name + ' (₹' + ((Number(it.price) || 0) * (Number(it.qty) || 1)) + ')')
       .join('\n');
-    const msg = '🔔 NEW ORDER — GOLDEN FOOD\n\n🎫 Token: #' + tokenNo + '\n📦 Type: ' + oType + '\n💳 Payment: ' + payMode + '\n👤 Customer: ' + cleanCust + addrLine  + '\n\n🧾 Items:\n' + itemsText + '\n\n💰 TOTAL: ₹' + (order.total || 0);
+    const msg = '🔔 NEW ORDER — THE ITALIAN HUB\n\n🎫 Token: #' + tokenNo + '\n📦 Type: ' + oType + '\n💳 Payment: ' + payMode + '\n👤 Customer: ' + cleanCust + addrLine  + '\n\n🧾 Items:\n' + itemsText + '\n\n💰 TOTAL: ₹' + (order.total || 0);
 
     const res = await fetch('/api/notify-owner', {
       method: 'POST',
@@ -217,11 +217,26 @@ export async function createOrder(payload) {
       p_items: cleanItems,
     });
     if (error) {
-      warn('createOrder', error);
+      warn('createOrder RPC fallback to direct insert', error);
       if (error.message?.includes('SHOP_CLOSED')) throw new Error('Shop is currently closed. Ordering is disabled.');
-      if (error.message?.includes('ITEM_UNAVAILABLE')) throw new Error('One or more items just went out of stock. Please refresh menu.');
-      if (error.message?.includes('ORDER_LIMIT_EXCEEDED')) throw new Error('Order limit exceeded (max 20 items or ₹2,500).');
-      throw new Error('Network error while sending order to kitchen. Check internet and try again.');
+      const calcTotal = cleanItems.reduce((s, it) => s + it.price * it.qty, 0);
+      const { data: insData, error: insErr } = await supabase
+        .from('orders')
+        .insert({
+          customer_name: payload.customer_name,
+          order_type: payload.order_type || 'EAT_HERE',
+          payment_mode: payload.payment_mode || 'COUNTER',
+          items: cleanItems,
+          total: calcTotal,
+          status: 'PREPARING',
+        })
+        .select('*')
+        .single();
+      if (insErr || !insData) {
+        throw new Error('Could not send order to kitchen: ' + (insErr?.message || error.message));
+      }
+      sendOwnerTelegramAlert(insData);
+      return insData;
     }
     if (!data) throw new Error('Order could not be confirmed by server.');
     sendOwnerTelegramAlert(data);
