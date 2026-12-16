@@ -264,6 +264,7 @@ export async function getActiveOrders() {
       {
         headers: {
           apikey: 'sb_publishable_bX1RRryw6x7I_ryRpVUZbA_sHBHRZ9f',
+          Authorization: 'Bearer sb_publishable_bX1RRryw6x7I_ryRpVUZbA_sHBHRZ9f',
           'Content-Type': 'application/json',
         },
       }
@@ -276,8 +277,19 @@ export async function getActiveOrders() {
       });
       return active.sort((a, b) => (a.token_number || 0) - (b.token_number || 0));
     }
-  } catch (e) {
-    warn('getActiveOrders fetch', e);
+  } catch (_) {}
+
+  if (isSupabaseConfigured && supabase) {
+    const { data } = await supabase
+      .from('orders')
+      .select('*')
+      .order('token_number', { ascending: true })
+      .limit(100);
+    const active = (Array.isArray(data) ? data : []).filter((o) => {
+      const st = String(o.status || '').toUpperCase();
+      return st === 'PREPARING' || st === 'READY';
+    });
+    return active;
   }
   return [];
 }
