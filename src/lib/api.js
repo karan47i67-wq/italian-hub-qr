@@ -319,12 +319,6 @@ export async function updateOrderStatus(id, status) {
   return true;
 }
 
-export async function _unusedOldStatus(id, status) {
-  if (false) {
-  local.updateOrderStatus(id, status);
-  return true;
-}
-
 export async function verifyOrderOnly(id) {
   const res = await fetch('https://cfiyprmkooojfnwirzjr.supabase.co/rest/v1/orders?id=eq.' + id, {
     method: 'PATCH',
@@ -352,17 +346,6 @@ export async function verifyOrderPayment(id, collectedMode = '') {
     body: JSON.stringify(patch),
   });
   if (!res.ok) throw new Error('Could not mark payment collected (' + res.status + ')');
-  return true;
-}
-
-export async function _unusedOldVerify(id) {
-  if (false) {
-  const orders = local.listOrders();
-  const idx = orders.findIndex((o) => o.id === id);
-  if (idx >= 0) {
-    orders[idx].payment_verified = true;
-    localStorage.setItem('gf_orders_v1', JSON.stringify(orders));
-  }
   return true;
 }
 

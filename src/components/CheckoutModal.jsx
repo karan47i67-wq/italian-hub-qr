@@ -196,7 +196,7 @@ export default function CheckoutModal({ open, onClose, cart, total, count, onSub
         <div className="sheet-handle" aria-hidden="true" />
 
         <div className="sheet-head">
-          <h2>Confirm Order {tableNo && <span style={{ marginLeft: '8px', padding: '3px 10px', borderRadius: '999px', background: '#F5C542', color: '#14100A', fontSize: '13px', fontWeight: 900, verticalAlign: 'middle' }}>🪑 TABLE #{tableNo}</span>}</h2>
+          <h2>Confirm Order {tableNo && <span style={{ marginLeft: '8px', padding: '3px 10px', borderRadius: '999px', background: '#F5C542', color: '#F1F5F9', fontSize: '13px', fontWeight: 900, verticalAlign: 'middle' }}>🪑 TABLE #{tableNo}</span>}</h2>
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Close" disabled={!!submitting}>
             ✕
           </button>
@@ -237,7 +237,7 @@ export default function CheckoutModal({ open, onClose, cart, total, count, onSub
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '6px' }}>
               {[{ id: 'EAT_HERE', label: '🍽️ Eat Here' }, { id: 'PACK', label: '🥡 Pack' }, { id: 'DELIVERY', label: '🛵 Delivery' }].map((opt) => (
                 <button key={opt.id} type="button" onClick={() => { setOrderType(opt.id); setError(''); }} disabled={!!submitting}
-                  style={{ padding: '10px 6px', borderRadius: '10px', border: orderType === opt.id ? '1.5px solid #F5C542' : '1px solid rgba(255,255,255,0.14)', background: orderType === opt.id ? 'rgba(245,197,66,0.18)' : 'rgba(255,255,255,0.04)', color: orderType === opt.id ? '#F5C542' : '#FAF6EE', fontWeight: 800, fontSize: '12.5px', cursor: 'pointer' }}>
+                  style={{ padding: '10px 6px', borderRadius: '10px', border: orderType === opt.id ? '1.5px solid #F5C542' : '1px solid rgba(255,255,255,0.14)', background: orderType === opt.id ? 'rgba(245,197,66,0.18)' : 'rgba(255,255,255,0.04)', color: orderType === opt.id ? '#F5C542' : '#0F172A', fontWeight: 800, fontSize: '12.5px', cursor: 'pointer' }}>
                   {opt.label}
                 </button>
               ))}
@@ -260,7 +260,7 @@ export default function CheckoutModal({ open, onClose, cart, total, count, onSub
               </div>
 
               {!isEditingAddr && address.trim() ? (
-                <div style={{ padding: '8px 10px', borderRadius: '8px', background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(74,222,128,0.35)', fontSize: '12.5px', color: '#FAF6EE', lineHeight: 1.45 }}>
+                <div style={{ padding: '8px 10px', borderRadius: '8px', background: 'rgba(0,0,0,0.35)', border: '1px solid rgba(74,222,128,0.35)', fontSize: '12.5px', color: '#0F172A', lineHeight: 1.45 }}>
                   <div style={{ fontSize: '11px', color: '#4ADE80', fontWeight: 800, marginBottom: '2px' }}>✓ Saved Delivery Address</div>
                   <div>{address.trim()}</div>
                 </div>
@@ -413,7 +413,7 @@ export default function CheckoutModal({ open, onClose, cart, total, count, onSub
                 padding: '18px',
                 width: '100%',
                 maxWidth: '360px',
-                color: '#FAF6EE',
+                color: '#0F172A',
               }}
               onClick={(e) => e.stopPropagation()}
             >
@@ -421,7 +421,7 @@ export default function CheckoutModal({ open, onClose, cart, total, count, onSub
               <p style={{ margin: '0 0 12px', fontSize: '13px', opacity: 0.85 }}>
                 Please verify your details before sending to kitchen:
               </p>
-              <div style={{ background: '#14100A', borderRadius: '10px', padding: '10px 12px', fontSize: '13px', lineHeight: 1.6, marginBottom: '14px' }}>
+              <div style={{ background: '#F1F5F9', borderRadius: '10px', padding: '10px 12px', fontSize: '13px', lineHeight: 1.6, marginBottom: '14px' }}>
                 <div><strong>Name:</strong> {name.trim()}</div>
                 <div><strong>Mobile:</strong> {phone}</div>
                 <div><strong>Type:</strong> {orderType === 'DELIVERY' ? '🛵 Home Delivery' : orderType === 'PACK' ? '🥡 Pack (Takeaway)' : `🍽️ Eat Here${tableNo ? ` (Table #${tableNo})` : ''}`}</div>{orderType === 'DELIVERY' && <div><strong>Address:</strong> {address.trim()}</div>}
