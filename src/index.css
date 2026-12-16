@@ -3503,3 +3503,23 @@ body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet button[aria-pre
   color: #FFFFFF !important;
   -webkit-text-fill-color: #FFFFFF !important;
 }
+
+
+/* HIGH-SPECIFICITY VISIBLE BORDERS ON EAT HERE / PACK / DELIVERY BUTTONS */
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .field div[style*="grid-template-columns"] > button {
+  border: 2px solid #94A3B8 !important;
+  border-radius: 12px !important;
+  background: #F8FAFC !important;
+  color: #0F172A !important;
+  -webkit-text-fill-color: #0F172A !important;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.08) !important;
+}
+
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .field div[style*="grid-template-columns"] > button[style*="16A34A"],
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .field div[style*="grid-template-columns"] > button[style*="22, 163, 74"] {
+  border: 2.5px solid #14532D !important;
+  background: #16A34A !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3) !important;
+}

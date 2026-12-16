@@ -574,6 +574,29 @@ export default function StaffPage() {
     return () => { stop = true; clearInterval(iv); };
   }, [authed, setOrders]);
 
+  useEffect(() => {
+    if (!authed || !isSupabaseConfigured || !supabase) return undefined;
+    const ch = supabase
+      .channel('instant-order-bell')
+      .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'orders' }, (payload) => {
+        const row = payload?.new;
+        if (row && !seenIds.current.has(row.id)) {
+          seenIds.current.add(row.id);
+          if (soundOn) playStaffBell4x();
+          setFlash((prev) => [...prev, row.id]);
+          setOrders((prev) => {
+            if (prev.some((x) => x.id === row.id)) return prev;
+            return [...prev, row].sort((a, b) => (a.token_number || 0) - (b.token_number || 0));
+          });
+          setTimeout(() => setFlash((prev) => prev.filter((id) => id !== row.id)), 6000);
+        }
+      })
+      .subscribe();
+    return () => {
+      try { supabase.removeChannel(ch); } catch (_) {}
+    };
+  }, [authed, soundOn, setOrders]);
+
   const ring = useBell();
   const seenIds = useRef(new Set());
   const primed = useRef(false);
@@ -638,16 +661,7 @@ export default function StaffPage() {
     }
   }, [orders, authed, soundOn, ring]);
 
-  // 15-second repeat bell alarm while unaccepted (PREPARING) orders exist
-  useEffect(() => {
-    if (!authed || !soundOn) return undefined;
-    const hasPending = orders.some((o) => o.status === 'PREPARING');
-    if (!hasPending) return undefined;
-    const iv = setInterval(() => {
-      playStaffBell4x(); ring();
-    }, 15000);
-    return () => clearInterval(iv);
-  }, [authed, soundOn, orders, ring]);
+  
 
   useEffect(() => {
     if (!toast) return undefined;

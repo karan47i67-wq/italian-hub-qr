@@ -15,7 +15,6 @@ export function unlockAudioCtx() {
   }
 }
 
-// Crisp, premium UI tap sound for every button tap on Customer Page
 export function playTapSound() {
   try {
     const ctx = unlockAudioCtx();
@@ -24,17 +23,16 @@ export function playTapSound() {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(680, now);
-    osc.frequency.exponentialRampToValueAtTime(980, now + 0.045);
-    gain.gain.setValueAtTime(0.16, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+    osc.frequency.setValueAtTime(720, now);
+    osc.frequency.exponentialRampToValueAtTime(1040, now + 0.04);
+    gain.gain.setValueAtTime(0.15, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
     osc.connect(gain).connect(ctx.destination);
     osc.start(now);
-    osc.stop(now + 0.065);
+    osc.stop(now + 0.06);
   } catch (_) {}
 }
 
-// Celebratory 4-note chime when Customer Order is placed
 export function playOrderDoneSound() {
   try {
     const ctx = unlockAudioCtx();
@@ -43,38 +41,44 @@ export function playOrderDoneSound() {
     [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, now + i * 0.095);
-      gain.gain.setValueAtTime(0.001, now + i * 0.095);
-      gain.gain.linearRampToValueAtTime(0.32, now + i * 0.095 + 0.02);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.095 + 0.45);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + i * 0.085);
+      gain.gain.setValueAtTime(0.001, now + i * 0.085);
+      gain.gain.linearRampToValueAtTime(0.28, now + i * 0.085 + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.085 + 0.42);
       osc.connect(gain).connect(ctx.destination);
-      osc.start(now + i * 0.095);
-      osc.stop(now + i * 0.095 + 0.48);
+      osc.start(now + i * 0.085);
+      osc.stop(now + i * 0.085 + 0.45);
     });
   } catch (_) {}
 }
 
-// 4x Loud Kitchen Bell Alarm for Staff Panel when new order arrives
+// Melodious 3-chime Restaurant Bell (plays ONLY when a brand-new order arrives)
 export function playStaffBell4x() {
   try {
     const ctx = unlockAudioCtx();
     if (!ctx) return;
     const now = ctx.currentTime;
-    for (let rep = 0; rep < 4; rep++) {
-      const base = now + rep * 0.48;
-      [880, 1174.66].forEach((freq, j) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, base + j * 0.14);
-        gain.gain.setValueAtTime(0.001, base + j * 0.14);
-        gain.gain.linearRampToValueAtTime(0.45, base + j * 0.14 + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, base + j * 0.14 + 0.36);
-        osc.connect(gain).connect(ctx.destination);
-        osc.start(base + j * 0.14);
-        osc.stop(base + j * 0.14 + 0.38);
-      });
-    }
+    const notes = [
+      { f: 659.25, t: 0.00 },
+      { f: 880.00, t: 0.14 },
+      { f: 1174.66, t: 0.28 },
+      { f: 659.25, t: 0.55 },
+      { f: 880.00, t: 0.69 },
+      { f: 1174.66, t: 0.83 },
+      { f: 1318.51, t: 1.00 },
+    ];
+    notes.forEach(({ f, t }) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f, now + t);
+      gain.gain.setValueAtTime(0.001, now + t);
+      gain.gain.linearRampToValueAtTime(0.36, now + t + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + t + 0.48);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now + t);
+      osc.stop(now + t + 0.50);
+    });
   } catch (_) {}
 }
