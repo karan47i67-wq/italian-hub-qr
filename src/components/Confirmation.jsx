@@ -94,6 +94,7 @@ export default function Confirmation({ order, upiId, onNewOrder }) {
   const isOrderVerified = liveOrder?.order_verified === true || isPaid;
   const [secsLeft, setSecsLeft] = useState(0);
   const [cancelling, setCancelling] = useState(false);
+  const [cancelledBySelf, setCancelledBySelf] = useState(false);
   const [cancelErr, setCancelErr] = useState('');
 
   useEffect(() => {
@@ -114,6 +115,7 @@ export default function Confirmation({ order, upiId, onNewOrder }) {
     setCancelErr('');
     try {
       await api.cancelOrderByCustomer(liveOrder.id, liveOrder);
+      setCancelledBySelf(true);
       setLiveOrder((prev) => ({ ...prev, status: 'CANCELLED' }));
     } catch (e) {
       setCancelErr(e?.message || 'Could not cancel order.');
@@ -176,7 +178,7 @@ export default function Confirmation({ order, upiId, onNewOrder }) {
           </div>
           <div className="eta-pill">
             {isCancelled
-              ? '❌ Cancelled by counter'
+              ? (cancelledBySelf ? '❌ Cancelled by you' : '❌ Cancelled by counter')
               : isOrderVerified
               ? '🍳 Order Verified · Preparing (15–20 mins)'
               : (isDelivery ? '⏳ Home Delivery — Pending Verification' : '⏳ Pay at Counter to Start Cooking')}
@@ -256,7 +258,7 @@ export default function Confirmation({ order, upiId, onNewOrder }) {
 
         <p className="track-hint">
           {isCancelled
-            ? '❌ This order was cancelled by the restaurant. Please contact the counter if you need help.'
+            ? (cancelledBySelf ? '❌ You cancelled this order within the 2-minute window. No payment was charged.' : '❌ This order was cancelled by the restaurant. Please contact the counter if you need help.')
             : currentStatus === 'READY'
             ? (isDelivery ? '🛵 Your order is ready & out for delivery to your address!' : '🔔 Your order is ready — please collect it at the counter.')
             : currentStatus === 'COMPLETED'

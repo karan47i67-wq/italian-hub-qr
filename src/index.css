@@ -3450,3 +3450,23 @@ body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar .btn-gold {
   box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4) !important;
   font-weight: 900 !important;
 }
+
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .ot-btn,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .order-types button,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet [class*="type"] button {
+  border: 1.5px solid #CBD5E1 !important;
+  border-radius: 12px !important;
+  background: #F8FAFC !important;
+  color: #0F172A !important;
+  -webkit-text-fill-color: #0F172A !important;
+  padding: 10px 8px !important;
+  font-weight: 800 !important;
+}
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .ot-btn.active,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .order-types button.active,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet [class*="type"] button.active {
+  border: 2px solid #15803D !important;
+  background: #16A34A !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
