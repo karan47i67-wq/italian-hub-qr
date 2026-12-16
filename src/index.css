@@ -3362,3 +3362,91 @@ body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-count {
   -webkit-text-fill-color: #15803D !important;
   font-weight: 900 !important;
 }
+
+
+/* ==========================================================================
+   1. CONFIRM ORDER MODAL — CRISP READABLE ORDER TYPE BUTTONS (EAT HERE / PACK / DELIVERY)
+   ========================================================================== */
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .type-grid button,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .type-btn,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .order-type-row button,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .seg-btn {
+  background: #F1F5F9 !important;
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+  -webkit-text-fill-color: #0F172A !important;
+  border: 1.5px solid #CBD5E1 !important;
+  opacity: 1 !important;
+  font-weight: 800 !important;
+}
+
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .type-grid button.active,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .type-btn.active,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .order-type-row button.active,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .modal-sheet .seg-btn.active {
+  background: linear-gradient(135deg, #16A34A, #15803D) !important;
+  background-color: #16A34A !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: 2px solid #15803D !important;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28) !important;
+}
+
+/* ==========================================================================
+   2. BOTTOM FLOATING CART BAR — SLEEK DARK CHARCOAL + 🍕 PIZZA BADGE + GREEN CTA
+   ========================================================================== */
+body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar {
+  background: linear-gradient(135deg, #0F172A, #1E293B) !important;
+  background-color: #0F172A !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35) !important;
+  color: #FFFFFF !important;
+}
+
+body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar * {
+  background-color: transparent !important;
+}
+
+body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar .cart-count {
+  background: linear-gradient(135deg, #F59E0B, #D97706) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 14px !important;
+  font-weight: 900 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  padding: 0 10px !important;
+  min-width: 48px !important;
+}
+
+body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar .cart-count::before {
+  content: "🍕";
+  font-size: 16px;
+}
+
+body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar .cart-meta span,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar small {
+  color: #CBD5E1 !important;
+  -webkit-text-fill-color: #CBD5E1 !important;
+}
+
+body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar strong,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar .cart-total {
+  color: #FBBF24 !important;
+  -webkit-text-fill-color: #FBBF24 !important;
+  font-weight: 900 !important;
+}
+
+body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar button,
+body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar .btn-gold {
+  background: linear-gradient(135deg, #22C55E, #16A34A) !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4) !important;
+  font-weight: 900 !important;
+}
