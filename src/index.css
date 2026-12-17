@@ -3846,3 +3846,22 @@ body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar .cart-count::befor
   position: relative;
   z-index: 2;
 }
+
+/* ==================== 7 REAL VEG PIZZAS (CLEAN CIRCULAR CUT + 3D FLOAT) ==================== */
+.hero-pizza-item {
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  transform-style: preserve-3d;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: 0 18px 34px rgba(15, 23, 42, 0.28), 0 6px 14px rgba(22, 163, 74, 0.18) !important;
+  opacity: 0.78 !important;
+  clip-path: circle(44% at 50% 50%);
+}
+.hero-pizza-1 { width: 138px; height: 138px; top: -18px; left: -20px; animation: pizzaFloatA 8.5s ease-in-out infinite; }
+.hero-pizza-2 { width: 146px; height: 146px; top: -14px; right: -22px; animation: pizzaFloatB 9.2s ease-in-out infinite; }
+.hero-pizza-3 { width: 126px; height: 126px; bottom: 12px; left: -16px; animation: pizzaFloatC 10s ease-in-out infinite; }
+.hero-pizza-4 { width: 132px; height: 132px; bottom: 10px; right: -16px; animation: pizzaFloatA 10.8s ease-in-out infinite reverse; }
+.hero-pizza-5 { width: 96px; height: 96px; top: 38%; left: 4%; opacity: 0.58 !important; animation: pizzaFloatB 11.5s ease-in-out infinite; }
+.hero-pizza-6 { width: 98px; height: 98px; top: 38%; right: 4%; opacity: 0.58 !important; animation: pizzaFloatC 12s ease-in-out infinite; }
+.hero-pizza-7 { width: 88px; height: 88px; top: 8px; left: 22%; opacity: 0.45 !important; animation: pizzaFloatA 13s ease-in-out infinite; }

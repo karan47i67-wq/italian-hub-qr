@@ -9,12 +9,15 @@ export default function HeroHeader({ shopOpen }) {
         <span className="hero-orb hero-orb-a" />
         <span className="hero-orb hero-orb-b" />
         <div className="hero-pizza-layer">
-          <img className="hero-pizza-item hero-pizza-1" src="/pizzas/veg-supreme.svg" alt="" />
-          <img className="hero-pizza-item hero-pizza-2" src="/pizzas/paneer-tikka.svg" alt="" />
-          <img className="hero-pizza-item hero-pizza-3" src="/pizzas/margherita-basil.svg" alt="" />
-          <img className="hero-pizza-item hero-pizza-4" src="/pizzas/veg-supreme.svg" alt="" />
-          <img className="hero-pizza-item hero-pizza-5" src="/pizzas/paneer-tikka.svg" alt="" />
+          <img className="hero-pizza-item hero-pizza-1" src="/pizzas/p1.jpeg" alt="" />
+          <img className="hero-pizza-item hero-pizza-2" src="/pizzas/p2.jpeg" alt="" />
+          <img className="hero-pizza-item hero-pizza-3" src="/pizzas/p3.jpeg" alt="" />
+          <img className="hero-pizza-item hero-pizza-4" src="/pizzas/p4.jpeg" alt="" />
+          <img className="hero-pizza-item hero-pizza-5" src="/pizzas/p5.jpeg" alt="" />
+          <img className="hero-pizza-item hero-pizza-6" src="/pizzas/p6.jpeg" alt="" />
+          <img className="hero-pizza-item hero-pizza-7" src="/pizzas/p7.webp" alt="" />
         </div>
+        
         
       </div>
 
