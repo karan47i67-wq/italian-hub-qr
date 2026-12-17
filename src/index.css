@@ -3692,3 +3692,79 @@ body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar .cart-count::befor
   box-shadow: 0 16px 38px rgba(21, 128, 61, 0.38), 0 4px 0 #14532D !important;
   animation: floatBadge 3s ease-in-out infinite;
 }
+
+/* ==================== STAFF PANEL 3D TACTILE DEPTH & SPRING ANIMATIONS ==================== */
+.staff-header {
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08), 0 3px 0 #DCFCE7, inset 0 1px 0 #FFFFFF !important;
+  border-bottom: 1.5px solid #BBF7D0 !important;
+}
+
+.brand-logo {
+  box-shadow: 0 8px 18px rgba(22, 163, 74, 0.34), 0 3px 0 #14532D !important;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.brand-logo:hover {
+  transform: rotate(-4deg) scale(1.06);
+}
+
+.staff-tab {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%) !important;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06), 0 2px 0 #CBD5E1, inset 0 1px 0 #FFFFFF !important;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease !important;
+}
+
+.staff-tab:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 18px rgba(22, 163, 74, 0.14), 0 3px 0 #86EFAC !important;
+}
+
+.staff-tab:active {
+  transform: translateY(2px) scale(0.95) !important;
+}
+
+.staff-tab.active {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #22C55E 0%, #16A34A 60%, #15803D 100%) !important;
+  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.32), 0 3px 0 #14532D, inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+  transform: translateY(-2px) scale(1.03);
+}
+
+.staff-tab.active::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 40%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+  animation: subtleShine 2.6s infinite;
+}
+
+.staff-page .stat-card,
+.staff-page .order-card,
+.staff-page .orders-empty,
+.staff-page .mgr-card,
+.staff-page .pin-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAFDFB 100%) !important;
+  border: 1.5px solid #E2E8F0 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06), 0 3px 0 #E2E8F0, inset 0 1px 0 #FFFFFF !important;
+  animation: cardFloatIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.22s ease !important;
+}
+
+.staff-page .stat-card:hover,
+.staff-page .order-card:hover,
+.staff-page .mgr-card:hover {
+  transform: translateY(-3px) scale(1.008);
+  border-color: #86EFAC !important;
+  box-shadow: 0 16px 32px rgba(22, 163, 74, 0.14), 0 4px 0 #86EFAC, inset 0 1px 0 #FFFFFF !important;
+}
+
+.staff-page .btn {
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08), 0 2px 0 rgba(15, 23, 42, 0.14);
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease !important;
+}
+
+.staff-page .btn:active {
+  transform: translateY(2px) scale(0.95) !important;
+}
