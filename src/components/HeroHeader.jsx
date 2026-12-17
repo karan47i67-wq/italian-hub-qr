@@ -16,6 +16,7 @@ export default function HeroHeader({ shopOpen }) {
           <img className="hero-pizza-item hero-pizza-5" src="/pizzas/p5.jpeg" alt="" />
           <img className="hero-pizza-item hero-pizza-6" src="/pizzas/p6.jpeg" alt="" />
           <img className="hero-pizza-item hero-pizza-7" src="/pizzas/p7.webp" alt="" />
+          <img className="hero-pizza-item hero-pizza-8" src="/pizzas/p7.webp" alt="" />
         </div>
         
         
