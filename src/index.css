@@ -3941,3 +3941,13 @@ body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar .cart-count::befor
 @media (max-width: 640px) {
   .hero-pizza-8 { width: 72px !important; height: 72px !important; right: 18% !important; }
 }
+
+/* mobile-8-pizza-spacing */
+@media (max-width: 430px) {
+  .hero-pizza-1, .hero-pizza-2, .hero-pizza-3, .hero-pizza-4 { width: 92px !important; height: 92px !important; }
+  .hero-pizza-5, .hero-pizza-6 { width: 68px !important; height: 68px !important; top: 38% !important; }
+  .hero-pizza-5 { left: -6px !important; }
+  .hero-pizza-6 { right: -6px !important; }
+  .hero-pizza-7 { width: 54px !important; height: 54px !important; top: 6px !important; left: 11% !important; }
+  .hero-pizza-8 { width: 54px !important; height: 54px !important; top: 6px !important; right: 11% !important; }
+}
