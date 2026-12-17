@@ -1,0 +1,31 @@
+<svg xmlns="http://w3.org" viewBox="0 0 300 300">
+  <defs>
+    <radialGradient id="crust1" cx="45%" cy="40%" r="55%"><stop offset="0%" stop-color="#F59E0B"/><stop offset="72%" stop-color="#D97706"/><stop offset="92%" stop-color="#92400E"/><stop offset="100%" stop-color="#78350F"/></radialGradient>
+    <radialGradient id="cheese1" cx="45%" cy="42%" r="52%"><stop offset="0%" stop-color="#FEF9C3"/><stop offset="65%" stop-color="#FDE047"/><stop offset="100%" stop-color="#EAB308"/></radialGradient>
+    <filter id="sh1"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity="0.35"/></filter>
+  </defs>
+  <circle cx="150" cy="150" r="140" fill="url(#crust1)" filter="url(#sh1)"/>
+  <circle cx="150" cy="150" r="118" fill="#DC2626"/>
+  <circle cx="150" cy="150" r="112" fill="url(#cheese1)"/>
+  <!-- Charred crust bubbles -->
+  <circle cx="48" cy="82" r="9" fill="#78350F" opacity="0.65"/><circle cx="248" cy="95" r="11" fill="#78350F" opacity="0.6"/>
+  <circle cx="235" cy="222" r="10" fill="#78350F" opacity="0.65"/><circle cx="65" cy="225" r="8" fill="#78350F" opacity="0.6"/>
+  <!-- Juicy Tomato Slices -->
+  <circle cx="110" cy="95" r="22" fill="#EF4444"/><circle cx="110" cy="95" r="15" fill="#FCA5A5" opacity="0.5"/>
+  <circle cx="195" cy="110" r="21" fill="#EF4444"/><circle cx="195" cy="110" r="14" fill="#FCA5A5" opacity="0.5"/>
+  <circle cx="145" cy="195" r="23" fill="#EF4444"/><circle cx="145" cy="195" r="15" fill="#FCA5A5" opacity="0.5"/>
+  <!-- Crispy Green Capsicum Rings -->
+  <path d="M85,155 Q105,130 125,155" fill="none" stroke="#16A34A" stroke-width="9" stroke-linecap="round"/>
+  <path d="M175,165 Q195,140 215,165" fill="none" stroke="#16A34A" stroke-width="9" stroke-linecap="round"/>
+  <path d="M135,120 Q155,95 175,120" fill="none" stroke="#15803D" stroke-width="8" stroke-linecap="round"/>
+  <!-- Golden Sweet Corn & Black Olives -->
+  <circle cx="150" cy="150" r="10" fill="#1E293B"/><circle cx="150" cy="150" r="4" fill="#FDE047"/>
+  <circle cx="105" cy="195" r="9" fill="#1E293B"/><circle cx="105" cy="195" r="3.5" fill="#FDE047"/>
+  <circle cx="195" cy="190" r="9" fill="#1E293B"/><circle cx="195" cy="190" r="3.5" fill="#FDE047"/>
+  <ellipse cx="130" cy="155" rx="6" ry="4" fill="#FACC15"/><ellipse cx="170" cy="135" rx="6" ry="4" fill="#FACC15"/>
+  <ellipse cx="165" cy="180" rx="6" ry="4" fill="#FACC15"/><ellipse cx="118" cy="132" rx="6" ry="4" fill="#FACC15"/>
+  <!-- Fresh Basil Leaves -->
+  <path d="M148,78 C162,68 172,82 155,92 Z" fill="#15803D"/>
+  <path d="M88,125 C75,112 92,102 100,118 Z" fill="#16A34A"/>
+  <path d="M205,142 C220,132 225,150 208,155 Z" fill="#15803D"/>
+</svg>

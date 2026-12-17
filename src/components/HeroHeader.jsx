@@ -9,12 +9,13 @@ export default function HeroHeader({ shopOpen }) {
         <span className="hero-orb hero-orb-a" />
         <span className="hero-orb hero-orb-b" />
         <div className="hero-pizza-layer">
-          <img className="hero-pizza-item hero-pizza-1" src="https://wikimedia.org" alt="" loading="lazy" />
-          <img className="hero-pizza-item hero-pizza-2" src="https://wikimedia.org" alt="" loading="lazy" />
-          <img className="hero-pizza-item hero-pizza-3" src="https://wikimedia.org" alt="" loading="lazy" />
-          <img className="hero-pizza-item hero-pizza-4" src="https://wikimedia.org" alt="" loading="lazy" />
-          <img className="hero-pizza-item hero-pizza-5" src="https://wikimedia.org" alt="" loading="lazy" />
+          <img className="hero-pizza-item hero-pizza-1" src="/pizzas/veg-supreme.svg" alt="" />
+          <img className="hero-pizza-item hero-pizza-2" src="/pizzas/paneer-tikka.svg" alt="" />
+          <img className="hero-pizza-item hero-pizza-3" src="/pizzas/margherita-basil.svg" alt="" />
+          <img className="hero-pizza-item hero-pizza-4" src="/pizzas/veg-supreme.svg" alt="" />
+          <img className="hero-pizza-item hero-pizza-5" src="/pizzas/paneer-tikka.svg" alt="" />
         </div>
+        
       </div>
 
       <div className="hero-content" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative' }}>

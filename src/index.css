@@ -3804,7 +3804,7 @@ body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar .cart-count::befor
   position: absolute;
   border-radius: 50%;
   object-fit: cover;
-  opacity: 0.48;
+  opacity: 0.68;
   border: 3px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 18px 36px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(22, 163, 74, 0.14);
   filter: saturate(1.15) contrast(1.04);
@@ -3838,7 +3838,7 @@ body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar .cart-count::befor
 .hero-pizza-5 {
   width: 84px; height: 84px;
   top: 42%; left: 6%;
-  opacity: 0.36;
+  opacity: 0.48;
   animation: pizzaFloatB 12s ease-in-out infinite;
 }
 
