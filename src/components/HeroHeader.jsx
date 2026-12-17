@@ -19,6 +19,7 @@ export default function HeroHeader({ shopOpen }) {
         </div>
         
         
+        
       </div>
 
       <div className="hero-content" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative' }}>
