@@ -832,7 +832,8 @@ export default function StaffPage() {
         <button type="button" className={`staff-tab ${tab === 'pos' ? 'active' : ''}`} onClick={() => setTab('pos')}>
           + Counter Order
         </button>
-        <button type="button" className={`staff-tab ${tab === 'manage' ? 'active' : ''}`} onClick={() => setTab('manage')}>
+        <button type="button" className={`staff-tab ${tab === 'manage' ? 'active' : ''}`} onClick={() => setTab('manage'        </div>
+      )}>
           Menu &amp; Shop
         </button>
         <button type="button" className={`staff-tab ${tab === 'qr' ? 'active' : ''}`} onClick={() => setTab('qr')}>
@@ -884,6 +885,7 @@ export default function StaffPage() {
       )}
 
       {tab === 'manage' && (
+        <div>
         <StaffPromoManager onToast={setToast} />
         <MenuManager
           setSettings={setSettings}
