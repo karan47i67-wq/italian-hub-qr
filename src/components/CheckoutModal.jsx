@@ -6,7 +6,7 @@ const PHONE_KEY = 'gf_phone';
 const ADDRESS_KEY = 'gf_address';
 const GPS_KEY = 'gf_gps';
 
-function isValidCustomerDetails(rawName, rawPhone) {
+function isValidCustomerDetails(rawName, rawPhone, orderType = 'EAT_HERE') {
   const trimmed = String(rawName || '').trim();
   const cleanPhone = String(rawPhone || '').replace(/\D/g, '');
 
@@ -19,6 +19,7 @@ function isValidCustomerDetails(rawName, rawPhone) {
     return 'Please enter your real name to place an order.';
   }
 
+  if (orderType !== 'DELIVERY' && cleanPhone.length === 0) return '';
   if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
     return 'Enter a valid 10-digit Indian mobile number starting with 6, 7, 8, or 9.';
   }
@@ -133,7 +134,7 @@ export default function CheckoutModal({ open, onClose, cart, total, count, onSub
       setError(`Please wait ${waitS}s before placing another order.`);
       return;
     }
-    const validationErr = isValidCustomerDetails(name, phone);
+    const validationErr = isValidCustomerDetails(name, phone, orderType);
     if (validationErr) {
       setError(validationErr);
       return;
@@ -161,7 +162,7 @@ export default function CheckoutModal({ open, onClose, cart, total, count, onSub
       setError(`Please wait ${waitS}s before placing another order.`);
       return;
     }
-    const validationErr = isValidCustomerDetails(name, phone);
+    const validationErr = isValidCustomerDetails(name, phone, orderType);
     if (validationErr) {
       setError(validationErr);
       return;
