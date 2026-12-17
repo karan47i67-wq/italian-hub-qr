@@ -3865,3 +3865,69 @@ body:not(:has(.staff-page)):not(:has(.staff-login)) .cart-bar .cart-count::befor
 .hero-pizza-5 { width: 96px; height: 96px; top: 38%; left: 4%; opacity: 0.58 !important; animation: pizzaFloatB 11.5s ease-in-out infinite; }
 .hero-pizza-6 { width: 98px; height: 98px; top: 38%; right: 4%; opacity: 0.58 !important; animation: pizzaFloatC 12s ease-in-out infinite; }
 .hero-pizza-7 { width: 88px; height: 88px; top: 8px; left: 22%; opacity: 0.45 !important; animation: pizzaFloatA 13s ease-in-out infinite; }
+
+/* ==================== UPGRADED 3D FULL-COLOR SYMMETRICAL VEG PIZZAS ==================== */
+.hero-pizza-item {
+  opacity: 1 !important;
+  border-radius: 50% !important;
+  object-fit: cover !important;
+  clip-path: circle(45% at 50% 50%) !important;
+  filter: saturate(1.25) contrast(1.08) brightness(1.02) drop-shadow(0 20px 30px rgba(15, 23, 42, 0.36)) !important;
+  will-change: transform;
+}
+
+/* Left Side Symmetrical Arc (Zero Overlap) */
+.hero-pizza-1 {
+  width: 176px !important; height: 176px !important;
+  top: -16px !important; left: -18px !important;
+  animation: pizzaFloatA 8.5s ease-in-out infinite !important;
+}
+.hero-pizza-5 {
+  width: 152px !important; height: 152px !important;
+  top: 34% !important; left: 7% !important;
+  opacity: 1 !important;
+  animation: pizzaFloatB 10s ease-in-out infinite !important;
+}
+.hero-pizza-3 {
+  width: 172px !important; height: 172px !important;
+  bottom: -14px !important; left: -14px !important;
+  animation: pizzaFloatC 9.5s ease-in-out infinite !important;
+}
+
+/* Right Side Symmetrical Arc (Zero Overlap) */
+.hero-pizza-2 {
+  width: 176px !important; height: 176px !important;
+  top: -16px !important; right: -18px !important;
+  animation: pizzaFloatB 9s ease-in-out infinite !important;
+}
+.hero-pizza-6 {
+  width: 152px !important; height: 152px !important;
+  top: 34% !important; right: 7% !important;
+  opacity: 1 !important;
+  animation: pizzaFloatC 10.5s ease-in-out infinite !important;
+}
+.hero-pizza-4 {
+  width: 172px !important; height: 172px !important;
+  bottom: -14px !important; right: -14px !important;
+  animation: pizzaFloatA 10s ease-in-out infinite reverse !important;
+}
+
+/* Upper Balanced Accent Pizza */
+.hero-pizza-7 {
+  width: 118px !important; height: 118px !important;
+  top: 8px !important; left: 21% !important;
+  opacity: 1 !important;
+  animation: pizzaFloatA 11.5s ease-in-out infinite !important;
+}
+
+@media (max-width: 640px) {
+  .hero-pizza-1, .hero-pizza-2, .hero-pizza-3, .hero-pizza-4 {
+    width: 112px !important; height: 112px !important;
+  }
+  .hero-pizza-5, .hero-pizza-6 {
+    width: 84px !important; height: 84px !important;
+    left: 2% !important;
+  }
+  .hero-pizza-6 { left: auto !important; right: 2% !important; }
+  .hero-pizza-7 { width: 72px !important; height: 72px !important; left: 18% !important; }
+}
