@@ -1,7 +1,7 @@
 # The Italian hub — Scan &amp; Order
 
 Fast "scan, tap, order in 5 seconds" ordering app for **the italian hub** (Veg &amp; Non-Veg),
-Rurka Kalan, Near Sandhu Palace, Jalandhar · 📞 83607-70566.
+Rurka Kalan, Near YFC , Jalandhar · 📞+91 62843-50621.
 
 - **`/`** — customer ordering page (search, categories, cart, checkout, token + live tracker)
 - **`/staff`** — PIN-protected staff &amp; owner panel (live orders, menu/stock/price manager, shop open/close, settings)
