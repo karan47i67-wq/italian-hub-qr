@@ -58,28 +58,28 @@ export default function KhataBookTab({ onToast }) {
   const ud = rows.filter(x => x.entry_type === 'UDHAAR').reduce((s, x) => s + Number(x.amount || 0), 0);
   const jm = rows.filter(x => x.entry_type !== 'UDHAAR').reduce((s, x) => s + Number(x.amount || 0), 0);
   const fl = rows.filter(x => !q.trim() || (x.customer_name + ' ' + x.phone + ' ' + x.note).toLowerCase().includes(q.trim().toLowerCase()));
-  const inp = { padding: 11, borderRadius: 10, border: '1px solid #475569', background: '#0F172A', color: '#fff', fontSize: 14 };
+  const inp = { padding: 11, borderRadius: 10, border: '1px solid #CBD5E1', background: '#F8FAFC', color: '#0F172A', fontSize: 14 };
   const isUdSel = tp === 'UDHAAR';
 
   return h('main', { className: 'orders-wrap', style: { maxWidth: 860, margin: '0 auto' } },
     h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 14 } },
       h('div', { style: { background: 'rgba(239,68,68,0.14)', border: '1.5px solid #EF4444', borderRadius: 14, padding: 14 } },
-        h('div', { style: { fontSize: 12, fontWeight: 800, color: '#FCA5A5' } }, '🔴 TOTAL UDHAAR (LENA HAI)'),
-        h('div', { style: { fontSize: 22, fontWeight: 900, color: '#F87171' } }, rupee(ud))
+        h('div', { style: { fontSize: 12, fontWeight: 800, color: '#B91C1C' } }, '🔴 TOTAL UDHAAR (LENA HAI)'),
+        h('div', { style: { fontSize: 22, fontWeight: 900, color: '#DC2626' } }, rupee(ud))
       ),
       h('div', { style: { background: 'rgba(34,197,94,0.14)', border: '1.5px solid #22C55E', borderRadius: 14, padding: 14 } },
-        h('div', { style: { fontSize: 12, fontWeight: 800, color: '#86EFAC' } }, '🟢 EXTRA JAMA / ADVANCE'),
-        h('div', { style: { fontSize: 22, fontWeight: 900, color: '#4ADE80' } }, rupee(jm))
+        h('div', { style: { fontSize: 12, fontWeight: 800, color: '#15803D' } }, '🟢 EXTRA JAMA / ADVANCE'),
+        h('div', { style: { fontSize: 22, fontWeight: 900, color: '#16A34A' } }, rupee(jm))
       )
     ),
-    h('form', { onSubmit: save, style: { background: '#1E293B', border: '1px solid #334155', borderRadius: 16, padding: 16, marginBottom: 14 } },
+    h('form', { onSubmit: save, style: { background: '#FFFFFF', border: '1px solid #CBD5E1', borderRadius: 16, padding: 16, marginBottom: 14 } },
       h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 12 } },
         h('div', {
           role: 'button', tabIndex: 0, onClick: () => setTp('UDHAAR'),
           style: {
             padding: '12px 10px', borderRadius: 12, textAlign: 'center', cursor: 'pointer', fontWeight: 900, fontSize: 13.5,
-            border: isUdSel ? '2.5px solid #EF4444' : '1.5px solid #475569',
-            background: isUdSel ? '#991B1B' : '#0F172A',
+            border: isUdSel ? '2.5px solid #EF4444' : '1.5px solid #CBD5E1',
+            background: isUdSel ? '#991B1B' : '#F8FAFC',
             color: isUdSel ? '#FFFFFF' : '#94A3B8',
             boxShadow: isUdSel ? '0 4px 14px rgba(239,68,68,0.35)' : 'none'
           }
@@ -88,8 +88,8 @@ export default function KhataBookTab({ onToast }) {
           role: 'button', tabIndex: 0, onClick: () => setTp('ADVANCE'),
           style: {
             padding: '12px 10px', borderRadius: 12, textAlign: 'center', cursor: 'pointer', fontWeight: 900, fontSize: 13.5,
-            border: !isUdSel ? '2.5px solid #22C55E' : '1.5px solid #475569',
-            background: !isUdSel ? '#15803D' : '#0F172A',
+            border: !isUdSel ? '2.5px solid #22C55E' : '1.5px solid #CBD5E1',
+            background: !isUdSel ? '#15803D' : '#F8FAFC',
             color: !isUdSel ? '#FFFFFF' : '#94A3B8',
             boxShadow: !isUdSel ? '0 4px 14px rgba(34,197,94,0.35)' : 'none'
           }
@@ -103,25 +103,25 @@ export default function KhataBookTab({ onToast }) {
         h('input', { type: 'number', min: 1, placeholder: 'Amount ₹ *', value: amt, onChange: e => setAmt(e.target.value), required: true, style: inp }),
         h('input', { placeholder: 'Order # / Note (e.g. Token #5 Pizza ₹100 baaki)', value: note, onChange: e => setNote(e.target.value), style: inp })
       ),
-      h('button', { type: 'submit', className: 'btn btn-ready w-full', style: { background: isUdSel ? '#DC2626' : '#16A34A', color: '#fff', fontWeight: 900 } },
+      h('button', { type: 'submit', className: 'btn btn-ready w-full', style: { background: isUdSel ? '#DC2626' : '#16A34A', color: '#0F172A', fontWeight: 900 } },
         isUdSel ? '🔴 Save Udhaar / Baaki Entry' : '🟢 Save Extra Jama Entry'
       )
     ),
     h('input', { placeholder: '🔍 Search Name or Phone...', value: q, onChange: e => setQ(e.target.value), style: { ...inp, width: '100%', marginBottom: 12 } }),
     fl.map(x => {
       const isU = x.entry_type === 'UDHAAR';
-      return h('div', { key: x.id, style: { background: '#1E293B', border: '1.5px solid ' + (isU ? 'rgba(239,68,68,0.5)' : 'rgba(34,197,94,0.5)'), borderRadius: 12, padding: 12, marginBottom: 8, display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
+      return h('div', { key: x.id, style: { background: '#FFFFFF', border: '1.5px solid ' + (isU ? 'rgba(239,68,68,0.5)' : 'rgba(34,197,94,0.5)'), borderRadius: 12, padding: 12, marginBottom: 8, display: 'flex', justifyContent: 'space-between', alignItems: 'center' } },
         h('div', null,
           h('div', { style: { display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' } },
-            h('strong', { style: { color: '#fff' } }, x.customer_name + ' · 📞 ' + x.phone),
+            h('strong', { style: { color: '#0F172A' } }, x.customer_name + ' · 📞 ' + x.phone),
             h('span', { style: { fontSize: 11, fontWeight: 800, padding: '2px 8px', borderRadius: 999, background: isU ? 'rgba(239,68,68,0.2)' : 'rgba(34,197,94,0.2)', color: isU ? '#FCA5A5' : '#86EFAC' } }, isU ? '🔴 UDHAAR' : '🟢 JAMA')
           ),
-          x.note ? h('div', { style: { color: '#CBD5E1', fontSize: 13, marginTop: 3 } }, '📝 ' + x.note) : null,
-          h('div', { style: { color: '#94A3B8', fontSize: 11, marginTop: 3 } }, '🕒 ' + new Date(x.created_at).toLocaleString('en-IN'))
+          x.note ? h('div', { style: { color: '#334155', fontSize: 13, marginTop: 3 } }, '📝 ' + x.note) : null,
+          h('div', { style: { color: '#475569', fontSize: 11, marginTop: 3 } }, '🕒 ' + new Date(x.created_at).toLocaleString('en-IN'))
         ),
         h('div', { style: { display: 'flex', gap: 8, alignItems: 'center' } },
           h('strong', { style: { color: isU ? '#F87171' : '#4ADE80', fontSize: 16 } }, (isU ? '-' : '+') + rupee(x.amount)),
-          h('button', { type: 'button', onClick: () => del(x.id), style: { padding: '6px 9px', borderRadius: 8, background: '#0F172A', color: '#FCA5A5', border: '1px solid #475569', cursor: 'pointer' } }, '🗑️')
+          h('button', { type: 'button', onClick: () => del(x.id), style: { padding: '6px 9px', borderRadius: 8, background: '#F8FAFC', color: '#B91C1C', border: '1px solid #CBD5E1', cursor: 'pointer' } }, '🗑️')
         )
       );
     })
