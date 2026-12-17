@@ -1,6 +1,5 @@
 import KhataBookTab from '../components/KhataBookTab.jsx';
 import { StaffPromoManager } from '../components/OfferBanner.jsx';
-import KhataBookTab from '../components/KhataBookTab.jsx';
 import { playStaffBell4x } from '../lib/sounds.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import QRPoster from '../components/QRPoster.jsx';
