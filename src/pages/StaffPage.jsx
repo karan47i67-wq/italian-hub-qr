@@ -1,3 +1,4 @@
+import KhataBookTab from '../components/KhataBookTab.jsx';
 import { StaffPromoManager } from '../components/OfferBanner.jsx';
 import KhataBookTab from '../components/KhataBookTab.jsx';
 import { playStaffBell4x } from '../lib/sounds.js';
@@ -832,8 +833,7 @@ export default function StaffPage() {
         <button type="button" className={`staff-tab ${tab === 'pos' ? 'active' : ''}`} onClick={() => setTab('pos')}>
           + Counter Order
         </button>
-        <button type="button" className={`staff-tab ${tab === 'manage' ? 'active' : ''}`} onClick={() => setTab('manage'        </div>
-      )}>
+        <button type="button" className={`staff-tab ${tab === 'manage' ? 'active' : ''}`} onClick={() => setTab('manage')}>
           Menu &amp; Shop
         </button>
         <button type="button" className={`staff-tab ${tab === 'qr' ? 'active' : ''}`} onClick={() => setTab('qr')}>
@@ -842,8 +842,11 @@ export default function StaffPage() {
         <button type="button" className={`staff-tab ${tab === 'history' ? 'active' : ''}`} onClick={() => setTab('history')}>
           📜 History
         </button>
+        <button type="button" className={`staff-tab ${tab === 'khata' ? 'active' : ''}`} onClick={() => setTab('khata')}>📒 KhataBook</button>
           <button type="button" className={`staff-tab ${tab === 'khata' ? 'active' : ''}`} onClick={() => setTab('khata')}>📒 KhataBook</button>
       </nav>
+
+      {tab === 'khata' && <KhataBookTab onToast={setToast} />}
 
       {tab === 'khata' && <KhataBookTab onToast={setToast} />}
 
@@ -886,7 +889,7 @@ export default function StaffPage() {
 
       {tab === 'manage' && (
         <div>
-        <StaffPromoManager onToast={setToast} />
+          <StaffPromoManager onToast={setToast} />
         <MenuManager
           setSettings={setSettings}
           items={items}
@@ -896,6 +899,8 @@ export default function StaffPage() {
           toggleShop={toggleShop}
           setToast={setToast}
         />
+      
+        </div>
       )}
 
       {tab === 'qr' && <QRPoster />}
