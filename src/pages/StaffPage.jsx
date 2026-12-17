@@ -1,3 +1,4 @@
+import { StaffPromoManager } from '../components/OfferBanner.jsx';
 import KhataBookTab from '../components/KhataBookTab.jsx';
 import { playStaffBell4x } from '../lib/sounds.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -883,6 +884,7 @@ export default function StaffPage() {
       )}
 
       {tab === 'manage' && (
+        <StaffPromoManager onToast={setToast} />
         <MenuManager
           setSettings={setSettings}
           items={items}

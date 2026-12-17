@@ -1,3 +1,4 @@
+import { CustomerPromoBanner } from '../components/OfferBanner.jsx';
 import { playTapSound } from '../lib/sounds.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
@@ -243,6 +244,7 @@ export default function CustomerPage() {
   return (
     <div className="page customer-page">
               <HeroHeader shopOpen={shopOpen} />
+      <CustomerPromoBanner />
         {tableNo && (
           <div
             style={{
