@@ -840,8 +840,10 @@ export default function StaffPage() {
         <button type="button" className={`staff-tab ${tab === 'history' ? 'active' : ''}`} onClick={() => setTab('history')}>
           📜 History
         </button>
-          <button type="button" className={`tab-btn ${tab === 'khata' ? 'active' : ''}`} onClick={() => setTab('khata')}>📒 KhataBook</button>
+          <button type="button" className={`staff-tab ${tab === 'khata' ? 'active' : ''}`} onClick={() => setTab('khata')}>📒 KhataBook</button>
       </nav>
+
+      {tab === 'khata' && <KhataBookTab onToast={setToast} />}
 
       {tab === 'orders' && (
         <main className="orders-wrap">
