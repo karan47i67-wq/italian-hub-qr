@@ -842,7 +842,7 @@ export default function StaffPage() {
           📜 History
         </button>
         <button type="button" className={`staff-tab ${tab === 'khata' ? 'active' : ''}`} onClick={() => setTab('khata')}>📒 KhataBook</button>
-          <button type="button" className={`staff-tab ${tab === 'khata' ? 'active' : ''}`} onClick={() => setTab('khata')}>📒 KhataBook</button>
+          
       </nav>
 
       {tab === 'khata' && <KhataBookTab onToast={setToast} />}
