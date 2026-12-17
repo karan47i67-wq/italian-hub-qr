@@ -1,3 +1,4 @@
+import KhataBookTab from '../components/KhataBookTab.jsx';
 import { playStaffBell4x } from '../lib/sounds.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import QRPoster from '../components/QRPoster.jsx';
@@ -839,6 +840,7 @@ export default function StaffPage() {
         <button type="button" className={`staff-tab ${tab === 'history' ? 'active' : ''}`} onClick={() => setTab('history')}>
           📜 History
         </button>
+          <button type="button" className={`tab-btn ${tab === 'khata' ? 'active' : ''}`} onClick={() => setTab('khata')}>📒 KhataBook</button>
       </nav>
 
       {tab === 'orders' && (
