@@ -1,3 +1,4 @@
+import { placeItalianOrderSmart } from '../lib/restaurantPro.js';
 import { CustomerPromoBanner } from '../components/OfferBanner.jsx';
 import { playTapSound } from '../lib/sounds.js';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
