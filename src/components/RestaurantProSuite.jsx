@@ -1,4 +1,3 @@
-import { getStoredPin } from '../lib/api.js';
 import React, { useEffect, useState } from 'react';
 import { supabase } from '../lib/supabaseClient.js';
 import { uploadDishPhotoCompressed, syncItalianOfflineOrders, printThermalReceipt } from '../lib/restaurantPro.js';
@@ -70,7 +69,7 @@ export default function RestaurantProSuite() {
 
   return h('div', null,
     h('button', {
-      type: 'button', onClick: () => { const p = prompt('Enter Staff PIN:'); if (p && p.trim() === String(getStoredPin())) setOpen(true); else if (p !== null) alert('Wrong PIN'); },
+      type: 'button', onClick: async () => { const { data } = await supabase.auth.getSession(); if (data?.session) setOpen(true); else alert('Please login with Staff Email & Password first!'); },
       style: { position: 'fixed', bottom: 16, right: 16, zIndex: 9999, background: '#14532d', color: '#fff', border: '2px solid #22c55e', borderRadius: 999, padding: '10px 16px', fontWeight: 700, fontSize: 13, boxShadow: '0 8px 20px rgba(0,0,0,0.3)', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8 }
     },
       h('span', { style: { width: 9, height: 9, borderRadius: '50%', background: online ? '#4ade80' : '#f59e0b' } }),

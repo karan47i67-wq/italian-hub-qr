@@ -40,7 +40,7 @@ export default function ItemCard({ item, qty, onAdd, onRemove, disabled }) {
 
   const veg = isVeg(item);
   const best = isBestseller(item);
-  const photo = photoFor(item);
+  const photo = item.image_url || photoFor(item);
   const badge = microBadge(item);
 
   const fire = () => {
@@ -75,6 +75,7 @@ export default function ItemCard({ item, qty, onAdd, onRemove, disabled }) {
           <FssaiIcon veg={veg} />
           {best && <span className="fc-best">★ Bestseller</span>}
           {badge && <span className="fc-badge">{badge}</span>}
+          {item.service_mode === 'DINE_IN_ONLY' && <span className="fc-badge" style={{ background: '#fef3c7', color: '#92400e' }}>🍽️ Dine-In Only</span>}
         </div>
         <h3 className="fc-name">{item.name}</h3>
         <p className="fc-desc">{describe(item)}</p>
