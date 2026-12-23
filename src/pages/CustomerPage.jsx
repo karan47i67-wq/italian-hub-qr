@@ -359,7 +359,7 @@ export default function CustomerPage() {
         {!deliveryMode ? (
           <button
             type="button"
-            onClick={() => { setDeliveryMode(true); setToast('🛵 Home Delivery Mode: Showing delivery-approved items only'); }}
+            onClick={() => { if (typeof clear === 'function') clear(); setDeliveryMode(true); setToast('🛵 Home Delivery Mode: Showing delivery-approved items only'); }}
             style={{ width: '100%', background: 'linear-gradient(135deg, #ea580c, #dc2626)', color: '#fff', border: 'none', borderRadius: 14, padding: '14px 18px', fontWeight: 800, fontSize: 16, boxShadow: '0 8px 20px rgba(220,38,38,0.28)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}
           >
             🛵 ORDER FOR HOME DELIVERY (Delivery Items Only)
@@ -369,7 +369,7 @@ export default function CustomerPage() {
             <div style={{ fontWeight: 800, color: '#9a3412', fontSize: 14 }}>🛵 HOME DELIVERY MENU ACTIVE</div>
             <button
               type="button"
-              onClick={() => { setDeliveryMode(false); setToast('🍽️ Switched to Dine-In & Pack Menu'); }}
+              onClick={() => { if (typeof clear === 'function') clear(); setDeliveryMode(false); setToast('🍽️ Switched to Dine-In & Pack Menu'); }}
               style={{ background: '#111827', color: '#fff', border: 'none', borderRadius: 8, padding: '7px 12px', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
             >
               ← Dine-In / Pack Menu

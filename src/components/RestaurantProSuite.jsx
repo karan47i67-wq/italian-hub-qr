@@ -6,6 +6,7 @@ const h = React.createElement;
 
 export default function RestaurantProSuite() {
   const [open, setOpen] = useState(false);
+  if (typeof window !== 'undefined' && !window.location.pathname.includes('staff')) return null;
   const [online, setOnline] = useState(navigator.onLine);
   const [items, setItems] = useState([]);
   const [orders, setOrders] = useState([]);
