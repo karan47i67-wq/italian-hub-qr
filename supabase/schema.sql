@@ -1,5 +1,5 @@
 -- =====================================================================
--- GOLDEN FOOD — Supabase schema
+-- ITALIAN HUB — Supabase schema
 -- Run this ONCE in Supabase Dashboard -> SQL Editor -> New query -> Run.
 -- Safe to re-run (idempotent).
 -- =====================================================================
@@ -13,7 +13,7 @@ create table if not exists public.store_settings (
   id          integer primary key default 1,
   shop_open   boolean not null default true,
   staff_pin   text    not null default '1234',
-  upi_id      text    not null default 'goldenfood@upi',
+  upi_id      text    not null default 'italianhub@upi',
   updated_at  timestamptz not null default now(),
   constraint store_settings_single_row check (id = 1)
 );
@@ -68,7 +68,7 @@ begin
 
   if new.token_number is null then
     -- transaction-level lock keeps token numbers unique under concurrency
-    perform pg_advisory_xact_lock(hashtext('golden_food_token'));
+    perform pg_advisory_xact_lock(hashtext('italian_hub_token'));
     select coalesce(max(token_number), 0) + 1
       into next_token
       from public.orders

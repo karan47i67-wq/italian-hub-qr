@@ -1,9 +1,9 @@
 {
-  "name": "golden-food-qr",
+  "name": "italian-hub-qr",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "GOLDEN FOOD — Scan & Order web app (customer ordering + staff panel)",
+  "description": "ITALIAN HUB — Scan & Order web app (customer ordering + staff panel)",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
