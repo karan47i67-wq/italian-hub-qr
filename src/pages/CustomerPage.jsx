@@ -363,7 +363,7 @@ export default function CustomerPage() {
             onClick={() => { if (typeof clear === 'function') clear(); setDeliveryMode(true); setToast('🛵 Home Delivery Mode: Showing delivery-approved items only'); }}
             style={{ width: '100%', background: 'linear-gradient(135deg, #ea580c, #dc2626)', color: '#fff', border: 'none', borderRadius: 14, padding: '14px 18px', fontWeight: 800, fontSize: 16, boxShadow: '0 8px 20px rgba(220,38,38,0.28)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}
           >
-            🛵 ORDER FOR HOME DELIVERY (Delivery Items Only)
+            🛵 Click Here for Home Delivery & Select Items
           </button>
         ) : (
           <div style={{ background: '#fff7ed', border: '2px solid #ea580c', borderRadius: 14, padding: '10px 14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
