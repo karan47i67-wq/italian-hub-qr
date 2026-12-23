@@ -44,7 +44,7 @@ function isValidCustomerDetails(rawName, rawPhone, orderType = 'EAT_HERE') {
   return '';
 }
 
-export default function CheckoutModal({ open, onClose, cart, total, count, onSubmit, serverError, tableNo }) {
+export default function CheckoutModal({ open, onClose, cart, total, count, onSubmit, serverError, tableNo, deliveryMode = false }) {
   const [phone, setPhone] = useState(() => {
     try {
       return localStorage.getItem(PHONE_KEY) || '';
@@ -59,7 +59,8 @@ export default function CheckoutModal({ open, onClose, cart, total, count, onSub
       return '';
     }
   });
-  const [orderType, setOrderType] = useState('EAT_HERE');
+  const [orderType, setOrderType] = useState(deliveryMode ? 'DELIVERY' : 'EAT_HERE');
+  React.useEffect(() => { setOrderType(deliveryMode ? 'DELIVERY' : 'EAT_HERE'); }, [deliveryMode, open]);
   const [cookNotes, setCookNotes] = useState([]);
   const toggleCookNote = (n) => setCookNotes((prev) => prev.includes(n) ? prev.filter((x) => x !== n) : [...prev, n]);
   const [address, setAddress] = useState(() => { try { return localStorage.getItem(ADDRESS_KEY) || ''; } catch { return ''; } });
@@ -248,7 +249,7 @@ export default function CheckoutModal({ open, onClose, cart, total, count, onSub
           <div className="field">
             <span className="field-label">Order Type</span>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '6px' }}>
-              {[{ id: 'EAT_HERE', label: '🍽️ Eat Here' }, { id: 'PACK', label: '🥡 Pack' }, { id: 'DELIVERY', label: '🛵 Delivery' }].map((opt) => (
+              {(deliveryMode ? [{ id: 'DELIVERY', label: '🛵 Home Delivery' }] : [{ id: 'EAT_HERE', label: '🍽️ Eat Here' }, { id: 'PACK', label: '🥡 Pack' }]).map((opt) => (
                 <button key={opt.id} type="button" onClick={() => { setOrderType(opt.id); setError(''); }} disabled={!!submitting}
                   style={{ padding: '11px 6px', borderRadius: '12px', border: orderType === opt.id ? '2px solid #15803D' : '1.5px solid #CBD5E1', background: orderType === opt.id ? '#16A34A' : '#F8FAFC', color: orderType === opt.id ? '#FFFFFF' : '#0F172A', fontWeight: 800, fontSize: '12.5px', cursor: 'pointer', boxShadow: orderType === opt.id ? '0 4px 10px rgba(22,163,74,0.25)' : '0 1px 2px rgba(0,0,0,0.05)' }}>
                   {opt.label}

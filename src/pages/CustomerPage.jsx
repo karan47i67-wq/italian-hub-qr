@@ -88,6 +88,7 @@ export default function CustomerPage() {
 
   const [pureVeg, setPureVeg] = useState(false);
   const [nonVegOnly, setNonVegOnly] = useState(false);
+  const [deliveryMode, setDeliveryMode] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [placedOrder, setPlacedOrder] = useState(null);
   const [toast, setToast] = useState('');
@@ -153,12 +154,13 @@ export default function CustomerPage() {
     const q = query.trim().toLowerCase();
     return items
       .filter((it) => it.is_available !== false)
+      .filter((it) => deliveryMode ? (it.service_mode === 'BOTH' || it.service_mode === 'DELIVERY_ONLY') : (it.service_mode !== 'DELIVERY_ONLY'))
       .filter((it) => (!pureVeg ? true : isVeg(it)))
       .filter((it) => (!nonVegOnly ? true : !isVeg(it)))
       .filter((it) => (searchActive ? true : category === 'All' || it.category === category))
       .filter((it) => (!q ? true : it.name.toLowerCase().includes(q) || (it.category || '').toLowerCase().includes(q)))
       .sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0));
-  }, [items, category, query, searchActive, pureVeg, nonVegOnly]);
+  }, [items, category, query, searchActive, pureVeg, nonVegOnly, deliveryMode]);
 
   const groups = useMemo(() => {
     if (category !== 'All' || searchActive) return [{ title: null, items: visibleItems }];
@@ -353,6 +355,29 @@ export default function CustomerPage() {
         </nav>
       </div>
 
+      <div style={{ padding: '10px 14px 4px', maxWidth: 680, margin: '0 auto' }}>
+        {!deliveryMode ? (
+          <button
+            type="button"
+            onClick={() => { setDeliveryMode(true); setToast('🛵 Home Delivery Mode: Showing delivery-approved items only'); }}
+            style={{ width: '100%', background: 'linear-gradient(135deg, #ea580c, #dc2626)', color: '#fff', border: 'none', borderRadius: 14, padding: '14px 18px', fontWeight: 800, fontSize: 16, boxShadow: '0 8px 20px rgba(220,38,38,0.28)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 10 }}
+          >
+            🛵 ORDER FOR HOME DELIVERY (Delivery Items Only)
+          </button>
+        ) : (
+          <div style={{ background: '#fff7ed', border: '2px solid #ea580c', borderRadius: 14, padding: '10px 14px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+            <div style={{ fontWeight: 800, color: '#9a3412', fontSize: 14 }}>🛵 HOME DELIVERY MENU ACTIVE</div>
+            <button
+              type="button"
+              onClick={() => { setDeliveryMode(false); setToast('🍽️ Switched to Dine-In & Pack Menu'); }}
+              style={{ background: '#111827', color: '#fff', border: 'none', borderRadius: 8, padding: '7px 12px', fontWeight: 700, fontSize: 12, cursor: 'pointer' }}
+            >
+              ← Dine-In / Pack Menu
+            </button>
+          </div>
+        )}
+      </div>
+
       <main className="menu-list">
         
 
@@ -471,6 +496,7 @@ export default function CustomerPage() {
 
       <CheckoutModal
         tableNo={tableNo}
+        deliveryMode={deliveryMode}
         open={checkoutOpen}
         onClose={() => setCheckoutOpen(false)}
         cart={cart}
