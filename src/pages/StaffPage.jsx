@@ -847,8 +847,6 @@ export default function StaffPage() {
 
       {tab === 'khata' && <KhataBookTab onToast={setToast} />}
 
-      {tab === 'khata' && <KhataBookTab onToast={setToast} />}
-
       {tab === 'orders' && (
         <main className="orders-wrap">
           {orders.length === 0 ? (
