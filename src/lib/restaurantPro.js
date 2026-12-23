@@ -38,3 +38,16 @@ export function printThermalReceipt(order) {
   win.document.write(`<html><body style="font-family:monospace;width:270px;margin:auto;font-size:12px;"><h3 style="text-align:center">ITALIAN HUB (100% PURE VEG)</h3><p style="text-align:center">Token #${order.token_number || 'NEW'} | ${order.order_type || 'DINE-IN'}</p><hr><table style="width:100%">${rows}</table><hr><h3 style="text-align:right">TOTAL: ₹${order.total}</h3><p style="text-align:center">${order.payment_mode || 'COUNTER'} • Thank You!</p><script>window.print();setTimeout(()=>window.close(),400);</script></body></html>`);
   win.document.close();
 }
+
+export async function placeItalianOrderSmart(payload) {
+  if (!navigator.onLine) {
+    const q = JSON.parse(localStorage.getItem(OFFLINE_KEY) || '[]');
+    const localOrder = { ...payload, token_number: 'OFF-' + (q.length + 1), created_at: new Date().toISOString() };
+    q.push(localOrder);
+    localStorage.setItem(OFFLINE_KEY, JSON.stringify(q));
+    return { offline: true, order: localOrder };
+  }
+  const { data, error } = await supabase.rpc('italian_place_order_atomic', payload);
+  if (error) throw error;
+  return { offline: false, order: data };
+}
