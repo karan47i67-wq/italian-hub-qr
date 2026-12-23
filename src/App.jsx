@@ -1,3 +1,4 @@
+import RestaurantProSuite from './components/RestaurantProSuite.jsx';
 import React from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
@@ -12,7 +13,8 @@ export default function App() {
         element={
           <ErrorBoundary>
             <CustomerPage />
-          </ErrorBoundary>
+          <RestaurantProSuite />
+</ErrorBoundary>
         }
       />
       <Route
@@ -20,7 +22,8 @@ export default function App() {
         element={
           <ErrorBoundary>
             <StaffPage />
-          </ErrorBoundary>
+          <RestaurantProSuite />
+</ErrorBoundary>
         }
       />
       <Route path="*" element={<Navigate to="/" replace />} />
