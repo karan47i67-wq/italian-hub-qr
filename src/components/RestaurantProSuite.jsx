@@ -52,7 +52,7 @@ export default function RestaurantProSuite() {
         service_mode: form.service_mode, is_veg: true, variants
       };
       if (image_url) payload.image_url = image_url;
-      const { error } = await supabase.from('menu_items').upsert(payload);
+      const { error } = await supabase.rpc('italian_staff_upsert_dish', { p_id: payload.id, p_name: payload.name, p_category: payload.category, p_cost_price: payload.cost_price, p_price: payload.price, p_stock_qty: payload.stock_qty, p_service_mode: payload.service_mode, p_variants: payload.variants, p_image_url: payload.image_url || null });
       if (error) throw error;
       setForm({ id: '', name: '', category: 'Pizza', cost_price: '', price: '', stock_qty: '50', service_mode: 'BOTH', variants_text: 'Regular:0, Medium:80, Large:150', file: null });
       await loadAll();
